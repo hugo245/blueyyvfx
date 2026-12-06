@@ -392,23 +392,23 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 </section>
 
 <style>
-.vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(3,8,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:vmIn .25s ease}
+.vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
+.vm-bg{position:absolute;inset:0;background:rgba(3,8,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .vm[hidden]{display:none}
-.vm-box{width:min(1100px,100%);animation:vmUp .35s var(--ease)}
+.vm-box{position:relative;width:min(1100px,100%)}
 .vm-top{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:10px}
 .vm-yt,.vm-x{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font:700 15px Figtree,sans-serif;text-decoration:none;cursor:pointer;border:0}
 .vm-yt{color:#fff;background:rgba(255,255,255,.14)}.vm-yt:hover{background:rgba(255,255,255,.24)}
 .vm-x{background:var(--sun);color:#0a1640}
 .vm-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .vm-frame{background:#000 center/cover no-repeat}
-.vm-frame::before{content:"";position:absolute;inset:0;background:rgba(3,8,30,.45)}
-.vm-frame::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite}
+.vm-frame::before{content:"";position:absolute;inset:0;background:rgba(3,8,30,.35);animation:breathe 1.6s ease-in-out infinite}
+.vm-frame::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:30%;background:var(--sun);box-shadow:0 0 12px var(--sun);animation:loadbar 1.15s cubic-bezier(.45,0,.25,1) infinite}
 .vm-frame.ready::before,.vm-frame.ready::after{display:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0;transition:opacity .35s ease}
+@keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@keyframes breathe{50%{background:rgba(3,8,30,.5)}}
+.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0;transition:opacity .6s ease}
 .vm-frame.ready iframe{opacity:1}
-@keyframes vmIn{from{opacity:0}}
-@keyframes vmUp{from{opacity:0;transform:translateY(16px) scale(.98)}}
 body.lock{overflow:hidden}
 footer{padding:28px max(5vw,16px);background:var(--key);color:#fff;border-top:1px solid rgba(255,255,255,.18)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
@@ -417,6 +417,7 @@ footer nav a{text-decoration:none;opacity:.88}footer nav a:hover{opacity:1;text-
 footer .logo .mark{width:34px;height:34px}
 </style>
 <div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <div class="vm-bg" id="vmBg"></div>
   <div class="vm-box">
     <div class="vm-top"><a class="vm-yt" id="vmYt" href="#" target="_blank" rel="noopener" data-t="openYt">Watch on YouTube</a><button class="vm-x" id="vmX" type="button" data-t="close">Close</button></div>
     <div class="vm-frame" id="vmFrame"></div>
@@ -584,13 +585,37 @@ applyLang();observe($$("[data-rv]"));
 fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists()}).catch(()=>{});
 
 const vm=$("#vm"),vmFrame=$("#vmFrame");let vmBack=null;
-function openVideo(id){vmBack=document.activeElement;vmFrame.classList.remove("ready");vmFrame.style.backgroundImage=`url(https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg)`;const f=document.createElement("iframe");f.addEventListener("load",()=>vmFrame.classList.add("ready"));f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";vmFrame.replaceChildren(f);$("#vmYt").href="https://youtu.be/"+id;vm.hidden=false;document.body.classList.add("lock");$("#vmX").focus()}
-function closeVideo(){if(vm.hidden)return;vmFrame.replaceChildren();vm.hidden=true;document.body.classList.remove("lock");if(vmBack)vmBack.focus()}
-const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();openVideo(a.href.split("youtu.be/")[1].split(/[?#]/)[0])};
+let vmFrom=null,vmBusy=false;const EZ="cubic-bezier(.22,1,.36,1)";
+const flip=(el,from)=>{const a=from.getBoundingClientRect(),b=el.getBoundingClientRect();return`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`};
+const onScreen=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};
+function openVideo(id,from){vmBack=document.activeElement;vmFrom=from||null;
+ const img=from&&from.querySelector("img");const src=img&&img.complete&&img.naturalWidth>120?img.currentSrc:`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+ vmFrame.classList.remove("ready");vmFrame.style.backgroundImage=`url("${src}")`;
+ const f=document.createElement("iframe");f.addEventListener("load",()=>setTimeout(()=>vmFrame.classList.add("ready"),400));
+ f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";
+ $("#vmYt").href="https://youtu.be/"+id;vm.hidden=false;document.body.classList.add("lock");
+ if(!reduce&&vmFrame.animate){
+  $("#vmBg").animate([{opacity:0},{opacity:1}],{duration:420,easing:"ease-out"});
+  $(".vm-top").animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:360,delay:260,easing:EZ,fill:"backwards"});
+  const kf=onScreen(from)?[{transformOrigin:"0 0",transform:flip(vmFrame,from)},{transformOrigin:"0 0",transform:"none"}]:[{opacity:0,transform:"scale(.94)"},{opacity:1,transform:"none"}];
+  vmFrame.animate(kf,{duration:560,easing:EZ}).finished.then(()=>{if(!vm.hidden&&!vmFrame.firstChild)vmFrame.replaceChildren(f)});
+  setTimeout(()=>{if(!vm.hidden&&!vmFrame.contains(f))vmFrame.replaceChildren(f)},180)}
+ else vmFrame.replaceChildren(f);
+ $("#vmX").focus({preventScroll:true})}
+function closeVideo(){if(vm.hidden||vmBusy)return;
+ const done=()=>{vm.hidden=true;vmBusy=false;vmFrame.replaceChildren();vmFrame.classList.remove("ready");document.body.classList.remove("lock");if(vmBack)vmBack.focus({preventScroll:true})};
+ vmFrame.classList.remove("ready");
+ if(reduce||!vmFrame.animate){done();return}
+ vmBusy=true;setTimeout(()=>vmFrame.replaceChildren(),120);
+ $("#vmBg").animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-in",fill:"forwards"});
+ $(".vm-top").animate([{opacity:1},{opacity:0}],{duration:150,fill:"forwards"});
+ const kf=onScreen(vmFrom)?[{transformOrigin:"0 0",transform:"none"},{transformOrigin:"0 0",transform:flip(vmFrame,vmFrom)}]:[{opacity:1,transform:"none"},{opacity:0,transform:"scale(.94)"}];
+ vmFrame.animate(kf,{duration:440,easing:EZ,fill:"forwards"}).finished.then(()=>{done();vmFrame.getAnimations().forEach(a=>a.cancel());$("#vmBg").getAnimations().forEach(a=>a.cancel());$(".vm-top").getAnimations().forEach(a=>a.cancel())})}
+const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();openVideo(a.href.split("youtu.be/")[1].split(/[?#]/)[0],a.querySelector(".th")||a.closest(".screen"))};
 let warmed=false;const warm=()=>{if(warmed)return;warmed=true;["https://www.youtube-nocookie.com","https://www.google.com","https://googleads.g.doubleclick.net","https://static.doubleclick.net","https://i.ytimg.com"].forEach(u=>{const l=document.createElement("link");l.rel="preconnect";l.href=u;l.crossOrigin="";document.head.append(l)});const p=document.createElement("link");p.rel="prefetch";p.href="https://www.youtube-nocookie.com/embed/";document.head.append(p)};
 ["pointerover","focusin","touchstart"].forEach(ev=>{$("#vg").addEventListener(ev,warm,{passive:true});$("#monLink").addEventListener(ev,warm,{passive:true})});
 $("#vg").addEventListener("click",vidClick);$("#monLink").addEventListener("click",vidClick);
-$("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm)closeVideo()});
+$("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm||e.target.id==="vmBg")closeVideo()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo();if(e.key==="Tab"&&!vm.hidden){const fs=[$("#vmYt"),$("#vmX")];if(!fs.includes(document.activeElement)){e.preventDefault();fs[0].focus()}}});
 $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const sp=b.querySelector("span")||b,o=sp.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);sp.textContent=t("copied")}catch(e){sp.textContent=b.dataset.copy}setTimeout(()=>sp.textContent=o,1600)}));
 $("#yr").textContent=new Date().getFullYear();
