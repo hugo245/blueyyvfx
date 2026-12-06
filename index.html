@@ -583,7 +583,7 @@ function lanyard(){fetch("https://api.lanyard.rest/v1/users/"+DID).then(r=>r.jso
 lanyard();
 
 applyLang();observe($$("[data-rv]"));
-fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists()}).catch(()=>{});
+fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists();if(typeof preFirst==="function")preFirst()}).catch(()=>{});
 
 const vm=$("#vm"),vmFrame=$("#vmFrame");let vmBack=null;
 let vmFrom=null,vmBusy=false,pre=null;const EZ="cubic-bezier(.22,1,.36,1)";
@@ -620,7 +620,8 @@ function closeVideo(){if(vm.hidden||vmBusy)return;
 let hoverT=null;const vidOf=a=>a&&a.href&&a.href.includes("youtu.be/")?a.href.split("youtu.be/")[1].split(/[?#]/)[0]:null;
 const intent=e=>{const a=e.target.closest&&e.target.closest('a[href*="youtu.be/"]');const id=vidOf(a);if(!id||!vm.hidden)return;clearTimeout(hoverT);hoverT=setTimeout(()=>prepare(id),e.type==="touchstart"?0:90)};
 ["pointerover","focusin","touchstart"].forEach(ev=>{$("#vg").addEventListener(ev,intent,{passive:true});$("#monLink").addEventListener(ev,intent,{passive:true})});
-if("IntersectionObserver" in window){const wio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&LIVE.videos[0]&&!pre){prepare(LIVE.videos[0].id);wio.disconnect()}},{rootMargin:"200px"});wio.observe($("#work"))}
+let workSeen=false;const preFirst=()=>{if(workSeen&&!pre&&LIVE.videos[0])prepare(LIVE.videos[0].id)};
+if("IntersectionObserver" in window){const wio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){workSeen=true;preFirst();wio.disconnect()}},{rootMargin:"200px"});wio.observe($("#work"))}
 const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();openVideo(a.href.split("youtu.be/")[1].split(/[?#]/)[0],a.querySelector(".th")||a.closest(".screen"))};
 $("#vg").addEventListener("click",vidClick);$("#monLink").addEventListener("click",vidClick);
 $("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm||e.target.id==="vmBg")closeVideo()});
