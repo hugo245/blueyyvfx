@@ -1,0 +1,38 @@
+name: Refresh YouTube stats
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [config.json, scripts/update.mjs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update.mjs
+      - name: Commit and publish
+        run: |
+          git config user.name "hugo245"
+          git config user.email "hugo245@users.noreply.github.com"
+          git add live.json
+          if git diff --cached --quiet; then
+            git push -f origin HEAD:gh-pages
+            exit 0
+          fi
+          git commit -m "Refresh YouTube stats"
+          git push origin HEAD:main
+          git push -f origin HEAD:gh-pages

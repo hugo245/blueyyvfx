@@ -31,6 +31,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .b-line{border-color:currentColor;color:inherit;background:none}.b-line:hover{background:rgba(255,255,255,.12)}
 .b-ink{background:var(--ink);color:var(--bg)}
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:56ch}
+.pp{position:relative;display:grid;gap:var(--g,5px);padding:10px 0 4px}
+.pp-row{position:relative;height:var(--h,14px)}
+.pp-c{position:absolute;top:0;bottom:0;border-radius:calc(var(--h,14px)*.3);background:var(--c);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px);box-shadow:0 0 calc(var(--h,14px)*.9) color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+.pp-ph{position:absolute;top:0;bottom:-4px;width:2px;margin-left:-1px;background:#3aa0ff;box-shadow:0 0 12px #3aa0ff;left:var(--x,30%);z-index:2}
+.pp-ph::before{content:"";position:absolute;top:-10px;left:-6px;width:14px;height:13px;background:#3aa0ff;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(48px,7vw,96px);overflow:hidden;pointer-events:none;z-index:1}
 .wave.top{top:-1px;bottom:auto;transform:scaleY(-1)}
 .wave svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:flow var(--s,14s) linear infinite}
@@ -46,19 +51,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <body>
 
 <style>
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer}
-#intro .mark{width:min(34vw,180px);aspect-ratio:1;color:var(--key);animation:pop .7s var(--ease) both}
-#intro .rise{position:absolute;left:0;right:0;bottom:0;height:130%;transform:translateY(100%);animation:rise .8s .6s cubic-bezier(.7,0,.25,1) forwards}
+#intro{position:fixed;inset:0;z-index:100;background:#06081a;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .pp{width:min(900px,86vw);--h:clamp(14px,2.9vw,32px);--g:clamp(6px,1.1vw,12px)}
+#intro .pp-c{transform:scaleX(0);transform-origin:left;animation:clipIn .55s var(--ease) forwards;animation-delay:calc(var(--i)*28ms)}
+#intro .pp-ph{left:0;animation:scrub 1.25s .2s cubic-bezier(.45,0,.2,1) forwards}
+#intro .rise{position:absolute;left:0;right:0;bottom:0;height:130%;transform:translateY(100%);animation:rise .75s 1.3s cubic-bezier(.7,0,.25,1) forwards}
 #intro .rise svg{display:block;width:200%;height:90px;animation:flow 1.6s linear infinite}
 #intro .rise div{background:var(--key);height:calc(100% - 89px)}
 #intro.out{animation:fadeout .35s ease forwards}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes clipIn{to{transform:none}}
+@keyframes scrub{to{left:100%}}
 @keyframes rise{to{transform:translateY(-10%)}}
 @keyframes fadeout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="intro" aria-hidden="true">
-  <span class="mark"></span>
+  <div class="pp" id="introTl"></div>
   <div class="rise"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#1846e8" d="M0 45C240 90 480 0 720 45S1200 0 1440 45 1920 0 2160 45 2640 0 2880 45V90H0Z"/></svg><div></div></div>
 </div>
 
@@ -118,13 +126,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .safe{position:absolute;inset:7% 5%;border:1.5px dashed rgba(255,255,255,.55);border-radius:4px;pointer-events:none}
 .play{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:var(--key);color:#fff;border-radius:999px;padding:8px 14px 8px 10px;font-weight:700;font-size:14px;text-decoration:none}
 .play::before{content:"";width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:4px}
-.tl{margin-top:12px;display:grid;gap:5px;position:relative}
-.trk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;color:#8fa2e8;font-size:12px;font-weight:700}
-.lane{position:relative;height:18px;border-radius:4px;background:#0a1b55;overflow:hidden}
-.clip{position:absolute;top:0;bottom:0;border-radius:4px}
-.head{position:absolute;top:-4px;bottom:-4px;left:42px;right:0;pointer-events:none}
-.head i{position:absolute;top:0;bottom:0;width:2px;background:var(--sun);left:0}
-.head i::before{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top:8px solid var(--sun)}
+.mon .pp{margin-top:12px;padding:12px 10px 6px;background:#070a1d;border-radius:10px;--h:13px;--g:5px}
 @media(max-width:900px){.hero .grid1{grid-template-columns:minmax(0,1fr)}.mon{order:2}.hero .txt{display:contents}.hero .top{order:1}.stats{order:3;margin-top:0}}
 @media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:last-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.js .hero h1 .c>span,.js .hero [data-hi]{opacity:1;transform:none}}
@@ -142,18 +144,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
         <div class="stats" data-hi style="--d:.55s">
           <div><b data-n="100" data-s="M+">100M+</b><span data-t="st1">social views on videos I worked on</span></div>
           <div><b data-n="1.7" data-s="M+" data-dec="1">1.7M+</b><span data-t="st2">followers contributed</span></div>
-          <div><b data-n="13">13</b><span data-t="st3">YouTube creators worked with</span></div>
+          <div><b data-n="14" id="crCount">14</b><span data-t="st3">YouTube creators worked with</span></div>
         </div>
       </div>
       <div class="mon" data-hi style="--d:.3s">
-        <div class="mbar"><span class="rec">Program: test1</span><span class="tc" id="tc">00:00:00:00</span></div>
-        <div class="screen"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=1100&h=619&fit=crop&crop=entropy&auto=format&q=70" alt="" style="object-fit:cover" onerror="this.remove()"><div class="safe"></div><a class="play" href="#work" data-t="watch">Watch</a></div>
-        <div class="tl" aria-hidden="true">
-          <div class="trk">V3<div class="lane"><i class="clip" style="left:8%;width:22%;background:var(--sun)"></i><i class="clip" style="left:52%;width:14%;background:var(--sun)"></i></div></div>
-          <div class="trk">V2<div class="lane"><i class="clip" style="left:0;width:38%;background:#6f8dff"></i><i class="clip" style="left:40%;width:31%;background:#6f8dff"></i><i class="clip" style="left:73%;width:27%;background:#6f8dff"></i></div></div>
-          <div class="trk">A1<div class="lane"><i class="clip" style="left:0;width:100%;background:repeating-linear-gradient(90deg,#2a4bd1 0 3px,#3e61ee 3px 5px)"></i></div></div>
-          <span class="head"><i id="phd"></i></span>
-        </div>
+        <div class="mbar"><span class="rec" id="monLbl">Program</span><span class="tc" id="tc">00:00:00:00</span></div>
+        <div class="screen"><img id="monImg" alt="" style="object-fit:cover" hidden><div class="safe"></div><a class="play" id="monLink" href="#work" target="_blank" rel="noopener" data-t="watch">Watch</a></div>
+        <div class="pp" id="heroTl" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -171,7 +168,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cc{width:clamp(170px,40vw,210px);flex:none;display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border-radius:18px;background:var(--deep);border:1.5px solid rgba(255,255,255,.16);text-decoration:none;transition:border-color .2s,transform .3s var(--ease)}
 .cc:hover{border-color:var(--sun);transform:translateY(-4px)}
 .pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--key2)}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .ini{position:absolute;inset:0;display:grid;place-items:center;font:40px "Dela Gothic One",sans-serif;color:#fff}
 .cc b{font:21px/1.15 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .subs{color:var(--sun);font-weight:800;font-size:18px}
 .cc small{font-size:14px;opacity:.8}
@@ -188,7 +186,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .work .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
 .work .head2 p{margin:0;color:var(--soft);max-width:48ch}
 .vg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
-.v{grid-column:span 3;text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.v{grid-column:span 4;text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .v.big{grid-column:span 6}
 .th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--key2)}
 .th img{width:100%;height:100%;transition:transform .5s var(--ease)}
@@ -198,7 +196,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .v.big h3{font-size:clamp(24px,2.4vw,30px)}
 .v p{margin:0;color:var(--soft);font-size:16px}
 .v .n{font-weight:700;color:light-dark(#1846e8,#8fa8ff)}
-@media(max-width:900px){.v,.v.big{grid-column:span 6}}
+.v p a{text-decoration:none}
+.th>img{object-fit:cover}
+@media(max-width:900px){.v,.v.big{grid-column:span 6}.v:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:560px){.vg{grid-template-columns:minmax(0,1fr)}.v,.v.big{grid-column:auto}}
 </style>
 <section class="band work" id="work">
@@ -239,6 +239,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .q{margin:0;background:#fff;color:#0a1640;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px}
 .q.w{grid-column:span 2}
+.q.full{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;flex-wrap:wrap}
+.q.full blockquote{font:clamp(22px,2.6vw,32px)/1.25 "Dela Gothic One",sans-serif;flex:1 1 420px}
 .q blockquote{margin:0;font-size:18px;line-height:1.5;flex:1}
 .q.w blockquote{font-size:clamp(19px,1.9vw,23px)}
 .q blockquote::before{content:"";display:block;width:34px;height:26px;margin-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z' fill='%231846e8'/%3E%3C/svg%3E") no-repeat}
@@ -249,8 +251,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .by small{display:block;color:#4a5683;font-size:14px}
 .tr{margin-left:auto;background:none;border:2px solid #d5dcf2;color:#0a1640;border-radius:999px;min-height:44px;padding:0 16px;font:600 14px Figtree,sans-serif;cursor:pointer;transition:border-color .2s}
 .tr:hover{border-color:var(--key)}
-@media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.q.w{grid-column:span 2}}
-@media(max-width:600px){.rvw{grid-template-columns:minmax(0,1fr)}.q.w{grid-column:auto}.q{padding:22px}}
+@media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.q.w,.q.full{grid-column:span 2}}
+@media(max-width:600px){.rvw{grid-template-columns:minmax(0,1fr)}.q.w,.q.full{grid-column:auto}.q{padding:22px}}
 </style>
 <section class="band key reviews" id="reviews">
   <div class="wave top" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50C240 100 480 0 720 50S1200 0 1440 50 1920 0 2160 50 2640 0 2880 50V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
@@ -465,7 +467,7 @@ fName:"Your name",fChan:"Channel link",fType:"What do you need?",oOther:"Somethi
 errForm:"Add your name and a few words about the video so I can reply.",okForm:"Your email app should open with the request filled in. If it doesn't, write to contact@blueyyvfx.com or message blueyy on Discord.",
 subj:"request from",foot:"Video editing and motion design.",
 online:"Online",idle:"Idle",dnd:"Do not disturb",offline:"Offline",spotify:"Listening to Spotify",by:"by",elapsed:"elapsed",
-v0:"Playing",v1:"Streaming",v2:"Listening to",v3:"Watching",v5:"Competing in",subs:"subscribers",ytc:"YouTube creator"},
+v0:"Playing",v1:"Streaming",v2:"Listening to",v3:"Watching",v5:"Competing in",subs:"subscribers",ytc:"YouTube creator",views:"views",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Edit",role_intro:"Intro",role_motion:"Motion design",role_edit:"Editing",prog:"Program"},
 fr:{nWork:"Projets",nCreators:"Créateurs",nReviews:"Avis",nPricing:"Tarifs",nFaq:"FAQ",cta:"Lancer un projet",role:"Monteur vidéo et motion designer",
 lede:"Je monte des vidéos et je fais du motion design pour les créateurs YouTube. Des intros qui donnent le ton, des animations qui expliquent, et des montages complets pour les chaînes gaming et IRL.",
 seeWork:"Voir les projets",st1:"vues sur les vidéos que j'ai travaillées",st2:"abonnés apportés",st3:"créateurs YouTube accompagnés",watch:"Regarder",
@@ -487,37 +489,43 @@ fName:"Ton nom",fChan:"Lien de ta chaîne",fType:"Tu as besoin de quoi ?",oOther
 errForm:"Ajoute ton nom et quelques mots sur la vidéo pour que je puisse répondre.",okForm:"Ton app mail devrait s'ouvrir avec la demande remplie. Sinon, écris à contact@blueyyvfx.com ou à blueyy sur Discord.",
 subj:"demande de",foot:"Montage vidéo et motion design.",
 online:"En ligne",idle:"Inactif",dnd:"Ne pas déranger",offline:"Hors ligne",spotify:"Écoute Spotify",by:"de",elapsed:"écoulées",
-v0:"Joue à",v1:"En stream",v2:"Écoute",v3:"Regarde",v5:"En compétition sur",subs:"abonnés",ytc:"Créateur YouTube"}};
+v0:"Joue à",v1:"En stream",v2:"Écoute",v3:"Regarde",v5:"En compétition sur",subs:"abonnés",ytc:"Créateur YouTube",views:"vues",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Montage",role_intro:"Intro",role_motion:"Motion design",role_edit:"Montage",prog:"Programme"}};
 let lang="en";try{lang=localStorage.getItem("blueyy-lang")||(navigator.language||"").slice(0,2)}catch(e){}
 if(!T[lang])lang="en";
 const t=k=>T[lang][k]??T.en[k]??k;
 
-const U=(id,w,hgt)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${hgt}&fit=crop&crop=entropy&auto=format&q=70`;
-const CAT_AV=["1514888286974-6c03e2ca1dba","1592194996308-7b43878e84a6","1573865526739-10659fec78a5","1543852786-1cf6624b9987","1561948955-570b270e7c36","1596854372407-baba7fef6e51","1574144611937-0df059b5ef3e","1778110673829-bf5c90c245f9","1541781774459-bb2af2f05b55","1618826411640-d6df44dd3f7a","1494256997604-768d1f608cac","1638947693941-669835e07b4c"];
-const CAT_TH=["1606225457115-9b0de873c5db","1757971979463-ca54b4f01dd6","1757557609803-e92e8497c029","1782481091163-ace8ae21ede8","1571566882372-1598d88abd90","1766213768684-f5c8f6cd782b"];
-const C=CAT_AV.map((id,i)=>({n:"test"+(i+1),h:"",subs:"temp"+(30+i*5),r:"temp",img:U(id,300,300)}));
-const W=CAT_TH.map((id,i)=>({id:"",tag:"temp",t:"test"+(i+1),n:i<2?"temp"+(i+1):"",d:"temp"+(20+i*7),big:i<2,img:U(id,i<2?1100:600,i<2?619:338)}));
+let LIVE={creators:[],videos:[]};
+const fmt=n=>{if(n==null||isNaN(n))return"";const u=n>=1e9?[1e9,"B"]:n>=1e6?[1e6,"M"]:n>=1e3?[1e3,"K"]:[1,""];const v=n/u[0];return(v>=100?Math.round(v):v>=10?Math.round(v*10)/10:Math.round(v*100)/100)+u[1]};
+const live=h=>LIVE.creators.find(c=>c.handle.toLowerCase()===h.toLowerCase());
+const TL=[["#8b94ef",[[11,16],[32,41.5],[74,17]]],["#ee86e8",[[6,12.5],[19,8.5],[32,23.5],[56,24.5],[81,12.5]]],["#d4fbf6",[[6,17],[24,4],[32,41.5],[74,15.5]]],["#2fbf83",[[1,27],[32,36],[69,28]]],["#2fbf83",[[5,10.5],[16,11],[32,9],[46,18],[69,18],[92,4.5]]],["#2fbf83",[[12,14],[32,3.5],[61,10]]]];
+const tlHTML=(id)=>{let k=0;return TL.map(([c,cl])=>`<div class="pp-row">${cl.map(([l,w])=>`<i class="pp-c" style="--c:${c};--i:${k++};left:${l}%;width:${w}%"></i>`).join("")}</div>`).join("")+`<span class="pp-ph"${id?` id="${id}"`:""}></span>`};
+$("#introTl").innerHTML=tlHTML();$("#heroTl").innerHTML=tlHTML("phd");
 const F=Array.from({length:6},(_,i)=>({q:"test"+(i+1),a:"temp"+(35+i)}));
 
 const R=[
- {n:"Chocoh",h:"Chocohoff",subs:"2.57M",w:1,fr:"J'ai jamais donné d'avis comme ça donc ça a de la valeur. Sur toutes les commandes effectuées, il a toujours été parfait ! Très réactif, il comprend tout direct (même quand j'explique à moitié), il se donne grave à fond et il a toujours l'œil sur le petit détail en plus. Franchement, trop contente de bosser avec lui, c'est une pépite",en:"I've never left a review like this before, so it means something. On every single order he's been perfect! Super responsive, he gets it straight away (even when I only half explain), he goes all in and always has an eye for that extra little detail. Honestly, so happy to work with him, he's a gem."},
- {n:"Peurle",h:"Peurle",subs:"152K",fr:"Très bon monteur qui se la donne pour vous rendre le meilleur taf possible ! Il est cool et fait l'effort de comprendre votre demande. Je le recommande très fort",en:"A really good editor who goes all out to give you the best work possible! He's easy to work with and makes the effort to understand what you want. I highly recommend him."},
- {n:"CIT",h:"CITlevrai",subs:"752K",fr:"Une personne à l'écoute, montage clean et se donne à fond, je vous le recommande",en:"He listens, his edits are clean and he gives it everything. I recommend him."},
- {n:"Aywen",h:"Aywen",subs:"367K",w:1,fr:"À l'écoute et fiable, Blueyy est très chaud en motion design. Il a su respecter notre style de montage et les deadlines de notre projet, je recommande sans souci !",en:"Attentive and reliable, Blueyy is seriously good at motion design. He stuck to our editing style and our project deadlines. I recommend him without hesitation!"},
- {n:"SlydiZz",h:"SlydiZz",subs:"",w:1,fr:"Franchement, le taff de Blueyy est incroyable. Il m'a fait une intro captivante et il a été réactif. J'avais rien à dire sur l'intro, aucun retour, tout était nickel",en:"Honestly, Blueyy's work is incredible. He made me a captivating intro and was really responsive. I had nothing to say about the intro, no notes at all, everything was spot on."},
- {n:"BeOnePourcent",h:"BeOnePourcent",subs:"742K",fr:"Bonne expérience dans le montage, respecte les deadlines et prévient de ce qu'il fait en direct, un régal !",en:"Solid editing experience, meets deadlines and keeps you posted on what he's doing as he goes. A treat!"}];
+ {n:"Chocoh",h:"Chocohoff",w:1,fr:"J'ai jamais donné d'avis comme ça donc ça a de la valeur. Sur toutes les commandes effectuées, il a toujours été parfait ! Très réactif, il comprend tout direct (même quand j'explique à moitié), il se donne grave à fond et il a toujours l'œil sur le petit détail en plus. Franchement, trop contente de bosser avec lui, c'est une pépite",en:"I've never left a review like this before, so it means something. On every single order he's been perfect! Super responsive, he gets it straight away (even when I only half explain), he goes all in and always has an eye for that extra little detail. Honestly, so happy to work with him, he's a gem."},
+ {n:"Peurle",h:"Peurle",fr:"Très bon monteur qui se la donne pour vous rendre le meilleur taf possible ! Il est cool et fait l'effort de comprendre votre demande. Je le recommande très fort",en:"A really good editor who goes all out to give you the best work possible! He's easy to work with and makes the effort to understand what you want. I highly recommend him."},
+ {n:"CIT",h:"CITlevrai",fr:"Une personne à l'écoute, montage clean et se donne à fond, je vous le recommande",en:"He listens, his edits are clean and he gives it everything. I recommend him."},
+ {n:"Aywen",h:"Aywen",w:1,fr:"À l'écoute et fiable, Blueyy est très chaud en motion design. Il a su respecter notre style de montage et les deadlines de notre projet, je recommande sans souci !",en:"Attentive and reliable, Blueyy is seriously good at motion design. He stuck to our editing style and our project deadlines. I recommend him without hesitation!"},
+ {n:"SlydiZz",h:"SlydiZz",w:1,fr:"Franchement, le taff de Blueyy est incroyable. Il m'a fait une intro captivante et il a été réactif. J'avais rien à dire sur l'intro, aucun retour, tout était nickel",en:"Honestly, Blueyy's work is incredible. He made me a captivating intro and was really responsive. I had nothing to say about the intro, no notes at all, everything was spot on."},
+ {n:"BeOnePourcent",h:"BeOnePourcent",fr:"Bonne expérience dans le montage, respecte les deadlines et prévient de ce qu'il fait en direct, un régal !",en:"Solid editing experience, meets deadlines and keeps you posted on what he's doing as he goes. A treat!"},
+ {n:"COSTACHEU",h:"COSTACHEU",full:1,fr:"Blueyy un génie du montage, travailler avec lui ça revient à travailler avec un artiste 🤜🏼",en:"Blueyy, an editing genius. Working with him is like working with an artist 🤜🏼"}];
 const ini=n=>{const s=n.replace(/[^A-Za-z0-9]/g,"");return s.slice(0,s.length<=3?s.length:2).toUpperCase()};
 const shown={};
 
 
 function renderLists(){
- const card=(c,i,hide)=>`<a class="cc" href="${c.h?`https://www.youtube.com/@${esc(c.h)}`:"#creators"}"${c.h?' target="_blank" rel="noopener"':""}${hide?' tabindex="-1"':""}><div class="pic"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(c.n)}</b><span class="subs">${esc(c.subs)}</span><small>${esc(c.r)}</small></a>`;
- $("#marq").innerHTML=`<div class="row">${C.map((c,i)=>card(c,i)).join("")}</div><div class="row" aria-hidden="true">${C.map((c,i)=>card(c,i,1)).join("")}</div>`;
- $("#vg").innerHTML=W.map((v,i)=>`<a class="v${v.big?" big":""}" data-rv style="--d:${(v.big?i:(i-2)%4)*.06}s" href="${v.id?`https://youtu.be/${esc(v.id)}`:"#work"}"${v.id?' target="_blank" rel="noopener"':""}><div class="th"><img loading="lazy" src="${esc(v.img)}" alt="" style="object-fit:cover" onerror="this.remove()"><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.t)}</h3><p>${v.n?`<span class="n">${esc(v.n)}</span>. `:""}${esc(v.d)}</p></a>`).join("");
+ const cr=[...LIVE.creators].sort((a,b)=>(b.subs||0)-(a.subs||0));
+ const card=(c,hide)=>`<a class="cc" href="https://www.youtube.com/@${esc(c.handle)}" target="_blank" rel="noopener"${hide?' tabindex="-1"':""}><div class="pic"><span class="ini">${esc(ini(c.name||c.handle))}</span>${c.pfp?`<img src="${esc(c.pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><b>${esc(c.name||c.handle)}</b><span class="subs">${c.subs?esc(fmt(c.subs))+" "+t("subs"):"@"+esc(c.handle)}</span><small>${t("role_"+c.role)}</small></a>`;
+ $("#marq").innerHTML=cr.length?`<div class="row">${cr.map(c=>card(c)).join("")}</div><div class="row" aria-hidden="true">${cr.map(c=>card(c,1)).join("")}</div>`:"";
+ if(cr.length){const b=$("#crCount");b.dataset.n=cr.length;if(!b.dataset.counting)b.textContent=cr.length}
+ const size=i=>i<2||i>4?" big":"";
+ $("#vg").innerHTML=LIVE.videos.map((v,i)=>`<a class="v${size(i)}" data-rv style="--d:${(i%3)*.06}s" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="tag">${t("tag_"+v.tag)}</span></div><h3>${esc(v.title||"")}</h3><p>${v.views?`<span class="n">${esc(fmt(v.views))} ${t("views")}</span>. `:""}${esc(v.channel||"")}</p></a>`).join("");
+ const f=LIVE.videos[0];if(f){const im=$("#monImg");im.src=`https://i.ytimg.com/vi/${f.id}/maxresdefault.jpg`;im.onerror=()=>{im.onerror=()=>im.hidden=true;im.src=`https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`};im.hidden=false;$("#monLbl").textContent=t("prog")+": "+(f.channel||"");$("#monLink").href="https://youtu.be/"+f.id}
  $("#faqList").innerHTML=F.map((f,i)=>`<details${i?"":" open"}><summary>${esc(f.q)}</summary><div class="a"><p>${esc(f.a)}</p></div></details>`).join("");
- bindFaq();renderReviews()}
+ bindFaq();renderReviews();observe($$("#vg [data-rv]"),true)}
 function renderReviews(){
- $("#rvw").innerHTML=R.map((r,i)=>{const orig=!!shown[i]||lang==="fr";return`<figure class="q${r.w?" w":""}" data-rv style="--d:${(i%3)*.06}s"><blockquote lang="${orig?"fr":"en"}">${esc(orig?r.fr:r.en)}</blockquote><figcaption class="by"><span class="av">${esc(ini(r.n))}<img src="assets/creators/${encodeURIComponent(r.n)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><a href="https://www.youtube.com/@${esc(r.h)}" target="_blank" rel="noopener">${esc(r.n)}</a><small>${r.subs?esc(r.subs)+" "+t("subs"):t("ytc")}</small></div>${lang==="fr"?"":`<button class="tr" type="button" data-i="${i}">${shown[i]?t("trTrans"):t("trOrig")}</button>`}</figcaption></figure>`}).join("");
+ $("#rvw").innerHTML=R.map((r,i)=>{const orig=!!shown[i]||lang==="fr";return`<figure class="q${r.full?" full":r.w?" w":""}" data-rv style="--d:${(i%3)*.06}s"><blockquote lang="${orig?"fr":"en"}">${esc(orig?r.fr:r.en)}</blockquote><figcaption class="by"><span class="av">${esc(ini(r.n))}${(live(r.h)||{}).pfp?`<img src="${esc(live(r.h).pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><a href="https://www.youtube.com/@${esc(r.h)}" target="_blank" rel="noopener">${esc((live(r.h)||{}).name||r.n)}</a><small>${(live(r.h)||{}).subs?esc(fmt(live(r.h).subs))+" "+t("subs"):t("ytc")}</small></div>${lang==="fr"?"":`<button class="tr" type="button" data-i="${i}">${shown[i]?t("trTrans"):t("trOrig")}</button>`}</figcaption></figure>`}).join("");
  observe($$("#rvw [data-rv]"),true)}
 $("#rvw").addEventListener("click",e=>{const b=e.target.closest(".tr");if(!b)return;shown[b.dataset.i]=!shown[b.dataset.i];renderReviews()});
 
@@ -526,7 +534,7 @@ function applyLang(){
  $$("[data-t]").forEach(el=>{const v=t(el.dataset.t);if(el.tagName==="A"&&el.querySelector("svg")){el.querySelector("span").textContent=v}else if(el.querySelector("[data-t]")){}else el.textContent=v});
  $$("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
- renderReviews();renderPresence();
+ renderLists();renderPresence();
  try{localStorage.setItem("blueyy-lang",lang)}catch(e){}}
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
 
@@ -543,8 +551,8 @@ const intro=$("#intro");
 let seen=false;try{seen=sessionStorage.getItem("blueyy-intro")==="1";sessionStorage.setItem("blueyy-intro","1")}catch(e){}
 const start=()=>{requestAnimationFrame(()=>document.body.classList.add("go"));setTimeout(countUp,500)};
 const endIntro=()=>{if(!intro.isConnected||intro.classList.contains("out"))return;intro.classList.add("out");setTimeout(()=>intro.remove(),400);start()};
-if(seen||reduce){intro.remove();start()}else{intro.addEventListener("click",endIntro);setTimeout(endIntro,1500)}
-function countUp(){if(reduce)return;$$(".stats b[data-n]").forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.dec||0),s=b.dataset.s||"",t0=performance.now();
+if(seen||reduce){intro.remove();start()}else{intro.addEventListener("click",endIntro);setTimeout(endIntro,2100)}
+function countUp(){if(reduce)return;$$(".stats b[data-n]").forEach(b=>{b.dataset.counting=1;const n=+b.dataset.n,d=+(b.dataset.dec||0),s=b.dataset.s||"",t0=performance.now();
  const f=now=>{const p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);b.textContent=(n*e).toFixed(d)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
 const nav=$("#nav"),prog=$("#prog"),phd=$("#phd"),tc=$("#tc"),T0=performance.now();
@@ -591,7 +599,8 @@ function socket(){try{ws=new WebSocket("wss://api.lanyard.rest/socket")}catch(e)
 function lanyard(){fetch("https://api.lanyard.rest/v1/users/"+DID).then(r=>r.json()).then(j=>{if(j.success){pres=j.data;renderPresence();socket()}else setTimeout(lanyard,60000)}).catch(()=>setTimeout(lanyard,60000))}
 lanyard();
 
-renderLists();applyLang();observe($$("[data-rv]"));
+applyLang();observe($$("[data-rv]"));
+fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists()}).catch(()=>{});
 
 const ft=$("#ft");
 $$("[data-pick]").forEach(a=>a.addEventListener("click",()=>{ft.value=a.dataset.pick}));

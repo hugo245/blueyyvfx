@@ -1,0 +1,27 @@
+{
+ "creators": [
+  {"handle": "Chocohoff", "id": "UC7ijkNcwtGN9qohTn70OsMw", "role": "intro"},
+  {"handle": "toinelag", "id": "UCtEdzIcoxjFfpexBhNfMiwA", "role": "edit"},
+  {"handle": "secret_lokii", "id": "UCXo3i3d6G2JfDYDGuFgob0w", "role": "edit"},
+  {"handle": "Flamby", "id": "UCdyzLcSvVCKsHFS_TTSa0Gg", "role": "edit"},
+  {"handle": "4Iroh", "id": "UCEYm--0SIxDh4d9RD1f_l2A", "role": "edit"},
+  {"handle": "CITlevrai", "id": "UCNEkD0KhJFnYR_cJ_7syKNg", "role": "edit"},
+  {"handle": "BeOnePourcent", "id": "UC7OOFBB8Q5pjlJ0OFZZNx7w", "role": "edit"},
+  {"handle": "SlySly", "id": "UCUbt-x9k9DgH5ABLuNV1nJA", "role": "edit"},
+  {"handle": "Peurle", "id": "UCOxwSVzu6dr70izBxO7fKgA", "role": "edit"},
+  {"handle": "Aywen", "id": "UCZo7D6E3ejS7KpsmpfVRRzw", "role": "motion"},
+  {"handle": "AKSianka", "id": "UCmt8jhSY1oETXMnOvcwB1PA", "role": "edit"},
+  {"handle": "SlydiZz", "id": "UC_2f_XYSFVda64R3DmiYGeQ", "role": "intro"},
+  {"handle": "skensurvet", "id": "UCgRH_IZ-j4KqarA2bbaqnMA", "role": "edit"},
+  {"handle": "COSTACHEU", "id": "UCpa4MEA24aD3NJVjNd7G13A", "role": "edit"}
+ ],
+ "videos": [
+  {"id": "js9zE2iy0QM", "tag": "intro"},
+  {"id": "A-RU8qOAtRk", "tag": "motion"},
+  {"id": "FZc1qLZB3U4", "tag": "intro"},
+  {"id": "XAb-6k0ylRo", "tag": "edit"},
+  {"id": "CwGNjtjTaL0", "tag": "edit"},
+  {"id": "4B3Arae5iOM", "tag": "edit"},
+  {"id": "uZASQwDpt5Y", "tag": "edit"}
+ ]
+}
