@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueyy VFX</title>
+<meta name="description" content="Blueyy, video editor and motion designer for YouTube creators. Intros, motion design and full edits.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061033);--ink:light-dark(#0a1640,#e9efff);--soft:light-dark(#4a5683,#a9b6e6);--line:light-dark(#d5dcf2,#1d2d6b);--card:light-dark(#ffffff,#0b1a4d);--key:#1846e8;--key2:#0f33bf;--deep:#0a2aa8;--sun:#ffd23f;--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:inherit}img{max-width:100%;display:block}
+.band{position:relative;padding-block:clamp(56px,7vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.key{background:var(--key);color:#fff}
+.mark{display:inline-block;background:currentColor;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+.ph{object-fit:fill;background:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.b-sun{background:var(--sun);color:#0a1640}.b-sun:hover{background:#ffe07a}
+.b-line{border-color:currentColor;color:inherit;background:none}.b-line:hover{background:rgba(255,255,255,.12)}
+.b-ink{background:var(--ink);color:var(--bg)}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:56ch}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(48px,7vw,96px);overflow:hidden;pointer-events:none;z-index:1}
+.wave.top{top:-1px;bottom:auto;transform:scaleY(-1)}
+.wave svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:flow var(--s,14s) linear infinite}
+.wave path{fill:var(--bg)}
+.wave .w1{--s:30s;opacity:.3}.wave .w2{--s:22s;opacity:.55;animation-direction:reverse}.wave .w3{--s:16s}
+@keyframes flow{to{transform:translateX(-50%)}}
+.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js [data-rv].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .mark{width:min(34vw,180px);aspect-ratio:1;color:var(--key);animation:pop .7s var(--ease) both}
+#intro .rise{position:absolute;left:0;right:0;bottom:0;height:130%;transform:translateY(100%);animation:rise .8s .6s cubic-bezier(.7,0,.25,1) forwards}
+#intro .rise svg{display:block;width:200%;height:90px;animation:flow 1.6s linear infinite}
+#intro .rise div{background:var(--key);height:calc(100% - 89px)}
+#intro.out{animation:fadeout .35s ease forwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes rise{to{transform:translateY(-10%)}}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <span class="mark"></span>
+  <div class="rise"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#1846e8" d="M0 45C240 90 480 0 720 45S1200 0 1440 45 1920 0 2160 45 2640 0 2880 45V90H0Z"/></svg><div></div></div>
+</div>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:var(--key);box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px "Dela Gothic One",sans-serif}
+.logo .mark{width:40px;height:40px}
+.links{display:flex;gap:26px;margin-left:auto;font-weight:600}
+.links a{text-decoration:none;opacity:.88;transition:opacity .2s}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--sun)}
+.nav .btn{min-height:44px;padding:0 18px}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);flex:none}
+.lang button{border:0;background:none;color:#fff;font:700 14px Figtree,sans-serif;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer;opacity:.75;transition:background .2s,color .2s,opacity .2s}
+.lang button[aria-pressed=true]{background:#fff;color:var(--key);opacity:1}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:440px){.nav .btn{display:none}.lang{margin-left:auto}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Blueyy"><span class="mark"></span>blueyy</a>
+    <nav class="links" aria-label="Sections"><a href="#work" data-t="nWork">Work</a><a href="#creators" data-t="nCreators">Creators</a><a href="#reviews" data-t="nReviews">Reviews</a><a href="#pricing" data-t="nPricing">Pricing</a><a href="#faq" data-t="nFaq">FAQ</a></nav>
+    <a class="btn b-sun" href="#contact" data-t="cta">Start a project</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+  </div>
+  <span class="prog" id="prog"></span>
+</header>
+
+<style>
+.hero{padding-top:calc(clamp(40px,6vw,88px) + 68px);padding-bottom:calc(clamp(48px,7vw,96px) + 40px)}
+.hero .grid1{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ttl{display:flex;align-items:flex-end;gap:.18em;margin-bottom:18px;font-size:clamp(50px,6vw,96px)}
+.ttl .mark{width:.95em;aspect-ratio:1;flex:none;color:#fff;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+.hero h1{font-size:1em;letter-spacing:-.02em;white-space:nowrap}
+.hero h1 .c{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .c>span{display:inline-block}
+.js .hero h1 .c>span{transform:translateY(110%)}
+.go .hero h1 .c>span{transform:none;transition:transform .9s var(--ease);transition-delay:calc(var(--i)*45ms)}
+.js .hero [data-hi]{opacity:0;transform:translateY(12px)}
+.go .hero [data-hi]{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d)}
+.role{font-weight:700;font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.role::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.hero .lede{margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:24px;border-top:2px solid rgba(255,255,255,.35)}
+.stats b{display:block;font:clamp(26px,3vw,38px)/1 "Dela Gothic One",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;opacity:.9;line-height:1.3;display:block;margin-top:6px}
+.mon{background:#04123f;border-radius:18px;padding:12px;box-shadow:0 30px 0 -14px var(--key2)}
+.mbar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#c9d4ff;font-size:13px;font-weight:600;padding:2px 6px 10px}
+.rec{display:inline-flex;align-items:center;gap:8px}.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d4d}
+.tc{font-variant-numeric:tabular-nums}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--key2)}
+.screen>img{width:100%;height:100%}
+.safe{position:absolute;inset:7% 5%;border:1.5px dashed rgba(255,255,255,.55);border-radius:4px;pointer-events:none}
+.play{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:var(--key);color:#fff;border-radius:999px;padding:8px 14px 8px 10px;font-weight:700;font-size:14px;text-decoration:none}
+.play::before{content:"";width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:4px}
+.tl{margin-top:12px;display:grid;gap:5px;position:relative}
+.trk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;color:#8fa2e8;font-size:12px;font-weight:700}
+.lane{position:relative;height:18px;border-radius:4px;background:#0a1b55;overflow:hidden}
+.clip{position:absolute;top:0;bottom:0;border-radius:4px}
+.head{position:absolute;top:-4px;bottom:-4px;left:42px;right:0;pointer-events:none}
+.head i{position:absolute;top:0;bottom:0;width:2px;background:var(--sun);left:0}
+.head i::before{content:"";position:absolute;top:-6px;left:-5px;border:6px solid transparent;border-top:8px solid var(--sun)}
+@media(max-width:900px){.hero .grid1{grid-template-columns:minmax(0,1fr)}.mon{order:2}.hero .txt{display:contents}.hero .top{order:1}.stats{order:3;margin-top:0}}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.js .hero h1 .c>span,.js .hero [data-hi]{opacity:1;transform:none}}
+</style>
+<section class="band key hero" id="top">
+  <div class="wrap">
+    <div class="grid1">
+      <div class="txt">
+        <div class="top">
+          <p class="role" data-hi style="--d:.25s" data-t="role">Video editor and motion designer</p>
+          <div class="ttl"><h1 aria-label="Blueyy"><span class="c"><span style="--i:0">B</span></span><span class="c"><span style="--i:1">l</span></span><span class="c"><span style="--i:2">u</span></span><span class="c"><span style="--i:3">e</span></span><span class="c"><span style="--i:4">y</span></span><span class="c"><span style="--i:5">y</span></span></h1><span class="mark" aria-hidden="true"></span></div>
+          <p class="lede" data-hi style="--d:.35s" data-t="lede">I edit videos and design motion for YouTube creators. Intros that set the tone, motion graphics that explain, and full edits for gaming and IRL channels.</p>
+          <div class="cta" data-hi style="--d:.45s"><a class="btn b-sun" href="#contact" data-t="cta">Start a project</a><a class="btn b-line" href="#work" data-t="seeWork">See the work</a></div>
+        </div>
+        <div class="stats" data-hi style="--d:.55s">
+          <div><b data-n="100" data-s="M+">100M+</b><span data-t="st1">social views on videos I worked on</span></div>
+          <div><b data-n="1.7" data-s="M+" data-dec="1">1.7M+</b><span data-t="st2">followers contributed</span></div>
+          <div><b data-n="13">13</b><span data-t="st3">YouTube creators worked with</span></div>
+        </div>
+      </div>
+      <div class="mon" data-hi style="--d:.3s">
+        <div class="mbar"><span class="rec">Program: test1</span><span class="tc" id="tc">00:00:00:00</span></div>
+        <div class="screen"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=1100&h=619&fit=crop&crop=entropy&auto=format&q=70" alt="" style="object-fit:cover" onerror="this.remove()"><div class="safe"></div><a class="play" href="#work" data-t="watch">Watch</a></div>
+        <div class="tl" aria-hidden="true">
+          <div class="trk">V3<div class="lane"><i class="clip" style="left:8%;width:22%;background:var(--sun)"></i><i class="clip" style="left:52%;width:14%;background:var(--sun)"></i></div></div>
+          <div class="trk">V2<div class="lane"><i class="clip" style="left:0;width:38%;background:#6f8dff"></i><i class="clip" style="left:40%;width:31%;background:#6f8dff"></i><i class="clip" style="left:73%;width:27%;background:#6f8dff"></i></div></div>
+          <div class="trk">A1<div class="lane"><i class="clip" style="left:0;width:100%;background:repeating-linear-gradient(90deg,#2a4bd1 0 3px,#3e61ee 3px 5px)"></i></div></div>
+          <span class="head"><i id="phd"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<style>
+.crs{margin-top:clamp(56px,7vw,96px)}
+.crs .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.crs h2{font-size:clamp(28px,3.4vw,42px)}
+.crs .hd p{margin:0;max-width:40ch;opacity:.92}
+.vp{margin-inline:calc(-1 * max(5vw,16px));overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.marq{display:flex;width:max-content;padding-block:10px;animation:roll 55s linear infinite}
+.vp:hover .marq,.marq:focus-within{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.row{display:flex;gap:18px;padding-right:18px}
+.cc{width:clamp(170px,40vw,210px);flex:none;display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border-radius:18px;background:var(--deep);border:1.5px solid rgba(255,255,255,.16);text-decoration:none;transition:border-color .2s,transform .3s var(--ease)}
+.cc:hover{border-color:var(--sun);transform:translateY(-4px)}
+.pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--key2)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cc b{font:21px/1.15 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .subs{color:var(--sun);font-weight:800;font-size:18px}
+.cc small{font-size:14px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.vp{overflow-x:auto;-webkit-mask:none;mask:none}}
+</style>
+  <div class="wrap crs" id="creators">
+    <div class="hd"><h2 data-rv data-t="crH">Creators I've worked with</h2><p data-rv style="--d:.1s" data-t="crP">Gaming and IRL channels across French YouTube. Hover to pause, click to visit.</p></div>
+  </div>
+  <div class="vp"><div class="marq" id="marq"></div></div>
+  <div class="wave" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50C240 100 480 0 720 50S1200 0 1440 50 1920 0 2160 50 2640 0 2880 50V100H0Z"/></svg><svg class="w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 60C240 30 480 30 720 60S1200 90 1440 60 1920 30 2160 60 2640 90 2880 60V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
+</section>
+
+<style>
+.work .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.work .head2 p{margin:0;color:var(--soft);max-width:48ch}
+.vg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.v{grid-column:span 3;text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.v.big{grid-column:span 6}
+.th{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--key2)}
+.th img{width:100%;height:100%;transition:transform .5s var(--ease)}
+.v:hover .th>img{transform:scale(1.03)}
+.tag{position:absolute;left:12px;top:12px;background:var(--sun);color:#0a1640;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
+.v h3{font-size:20px}
+.v.big h3{font-size:clamp(24px,2.4vw,30px)}
+.v p{margin:0;color:var(--soft);font-size:16px}
+.v .n{font-weight:700;color:light-dark(#1846e8,#8fa8ff)}
+@media(max-width:900px){.v,.v.big{grid-column:span 6}}
+@media(max-width:560px){.vg{grid-template-columns:minmax(0,1fr)}.v,.v.big{grid-column:auto}}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head2"><h2 data-rv data-t="wH">Selected work</h2><p data-rv style="--d:.1s" data-t="wP">From a few seconds of intro to every animated graphic in a documentary.</p></div>
+    <div class="vg" id="vg"></div>
+  </div>
+</section>
+
+<style>
+.steps{border-top:1px solid var(--line)}
+.steps .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.steps p.lede{color:var(--soft);margin:16px 0 0}
+.ruler{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--key);background:repeating-linear-gradient(90deg,var(--key) 0 2px,transparent 2px 25%) top/100% 14px no-repeat}
+.st{padding:28px 18px 0 0}
+.st time{display:block;font-weight:800;color:light-dark(#1846e8,#8fa8ff);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.st h3{font-size:22px;margin-bottom:8px}
+.st p{margin:0;font-size:16px;color:var(--soft)}
+@media(max-width:900px){.steps .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ruler{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:8px}}
+</style>
+<section class="band steps" aria-labelledby="sth">
+  <div class="wrap">
+    <div data-rv><h2 id="sth" data-t="sH">How a project runs</h2><p class="lede" data-t="sP">You stay in the loop from the brief to the export. I send progress as I go, so nothing in the final cut is a surprise.</p></div>
+    <div class="ruler" data-rv style="--d:.1s">
+      <div class="st"><time>00:00</time><h3 data-t="s1h">Brief</h3><p data-t="s1p">Your footage, references and deadline. I ask until I get the vibe.</p></div>
+      <div class="st"><time>00:15</time><h3 data-t="s2h">First cut</h3><p data-t="s2p">A full draft in your channel's style, with live updates along the way.</p></div>
+      <div class="st"><time>00:30</time><h3 data-t="s3h">Revisions</h3><p data-t="s3p">Your notes, applied fast. Two rounds included.</p></div>
+      <div class="st"><time>00:45</time><h3 data-t="s4h">Delivery</h3><p data-t="s4p">Upload-ready export, on time, in the format you need.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reviews{padding-block:calc(clamp(56px,7vw,112px) + 50px)}
+.reviews .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.reviews .head2 p{margin:0;max-width:46ch;opacity:.92}
+.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{margin:0;background:#fff;color:#0a1640;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.q.w{grid-column:span 2}
+.q blockquote{margin:0;font-size:18px;line-height:1.5;flex:1}
+.q.w blockquote{font-size:clamp(19px,1.9vw,23px)}
+.q blockquote::before{content:"";display:block;width:34px;height:26px;margin-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z' fill='%231846e8'/%3E%3C/svg%3E") no-repeat}
+.by{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.av{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--key);color:#fff;display:grid;place-items:center;font:16px "Dela Gothic One",sans-serif}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.by a{font-weight:800;text-decoration:none}.by a:hover{text-decoration:underline}
+.by small{display:block;color:#4a5683;font-size:14px}
+.tr{margin-left:auto;background:none;border:2px solid #d5dcf2;color:#0a1640;border-radius:999px;min-height:44px;padding:0 16px;font:600 14px Figtree,sans-serif;cursor:pointer;transition:border-color .2s}
+.tr:hover{border-color:var(--key)}
+@media(max-width:900px){.rvw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.q.w{grid-column:span 2}}
+@media(max-width:600px){.rvw{grid-template-columns:minmax(0,1fr)}.q.w{grid-column:auto}.q{padding:22px}}
+</style>
+<section class="band key reviews" id="reviews">
+  <div class="wave top" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50C240 100 480 0 720 50S1200 0 1440 50 1920 0 2160 50 2640 0 2880 50V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
+  <div class="wrap">
+    <div class="head2"><h2 data-rv data-t="rH">What creators say</h2><p data-rv style="--d:.1s" data-t="rP">Written by the creators themselves.</p></div>
+    <div class="rvw" id="rvw"></div>
+  </div>
+  <div class="wave" aria-hidden="true"><svg class="w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 60C240 30 480 30 720 60S1200 90 1440 60 1920 30 2160 60 2640 90 2880 60V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
+</section>
+
+<style>
+.pricing .head2{max-width:60ch;margin-bottom:40px}
+.pricing .head2 p{color:var(--soft);margin:14px 0 0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pl{border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;background:var(--card);transition:border-color .2s}
+.pl:hover{border-color:var(--key)}
+.pl.hl{border-color:var(--key);background:var(--key);color:#fff}
+.pl .lbl{align-self:flex-start;background:var(--sun);color:#0a1640;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.pl h3{font-size:26px}
+.pl .d{color:var(--soft);margin:10px 0 22px;font-size:16px}
+.pl.hl .d{color:#dbe3ff}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:22px}
+.price small{font-size:15px;font-weight:600;opacity:.8}
+.price b{font:clamp(40px,4vw,52px)/1 "Dela Gothic One",sans-serif;white-space:nowrap}
+.pl ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;flex:1;align-content:start}
+.pl li{padding-left:28px;position:relative;font-size:16px}
+.pl li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pl.hl li::before{background-color:var(--sun);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%230a1640' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pl .btn{width:100%}
+.pl:not(.hl) .btn{background:var(--key);color:#fff}
+.pl:not(.hl) .btn:hover{background:var(--key2)}
+.pnote{margin-top:22px;color:var(--soft);font-size:15px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pricing" id="pricing">
+  <div class="wrap">
+    <div class="head2" data-rv><h2 data-t="pH">Pricing</h2><p data-t="pP">Starting rates in euros. Every project gets a fixed quote before work begins, based on length, deadline and how much animation it needs.</p></div>
+    <div class="plans">
+      <div class="pl" data-rv><h3>Intro</h3><p class="d" data-t="p1d">A short animated opener built around your channel, the part that decides if people keep watching.</p><div class="price"><small data-t="from">from</small><b>€60</b></div><ul><li data-t="p1a">5 to 20 seconds</li><li data-t="p1b">Custom animation and sound design</li><li data-t="rev2">Two revision rounds</li><li data-t="p1c">Ready in about 3 to 5 days</li></ul><a class="btn" href="#contact" data-pick="intro" data-t="p1btn">Ask for an intro</a></div>
+      <div class="pl hl" data-rv style="--d:.08s"><span class="lbl" data-t="spec">Blueyy's speciality</span><h3>Motion design</h3><p class="d" data-t="p2d">Titles, maps, callouts and animated explainers layered on your edit, like the full motion pass on Aywen's documentary.</p><div class="price"><small data-t="from">from</small><b>€120</b></div><ul><li data-t="p2a">Matches your existing style</li><li data-t="p2b">Animated graphics for the whole video</li><li data-t="rev2">Two revision rounds</li><li data-t="p2c">Live progress updates</li></ul><a class="btn b-sun" href="#contact" data-pick="motion" data-t="p2btn">Ask for motion design</a></div>
+      <div class="pl" data-rv style="--d:.16s"><h3 data-t="p3h">Full edit</h3><p class="d" data-t="p3d">Raw footage in, upload-ready video out. Gaming or IRL, long form.</p><div class="price"><small data-t="from">from</small><b>€150</b></div><ul><li data-t="p3a">Cut, pacing, sound and captions</li><li data-t="p3b">Motion graphics included</li><li data-t="rev2">Two revision rounds</li><li data-t="p3c">Deadline agreed up front</li></ul><a class="btn" href="#contact" data-pick="edit" data-t="p3btn">Ask for a full edit</a></div>
+    </div>
+    <p class="pnote" id="draft-note" data-t="pNote">Sample rates for this draft. Set your own before going live.</p>
+  </div>
+</section>
+
+<style>
+.faq{border-top:1px solid var(--line);padding-bottom:calc(clamp(56px,7vw,112px) + 50px)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px)}
+.faq aside p{color:var(--soft);margin:16px 0 22px}
+details{border-bottom:2px solid var(--line)}
+details:first-child{border-top:2px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:19px;min-height:44px}
+summary:hover{color:light-dark(#1846e8,#8fa8ff)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{overflow:hidden}
+details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
+@media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <aside data-rv><h2 data-t="fH">Questions</h2><p data-t="fP">Something else on your mind? Message me on Discord, I usually answer the same day.</p><a class="btn b-ink" href="#contact" data-t="fBtn">Get in touch</a></aside>
+    <div data-rv style="--d:.08s" id="faqList"></div>
+  </div>
+</section>
+
+<style>
+.contact{padding-top:calc(clamp(56px,7vw,112px) + 40px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.contact .lede{margin:18px 0 30px}
+.dp{--r:20px;position:relative;border-radius:var(--r);overflow:hidden;color:#0b1638;background:linear-gradient(180deg,#ffffff 0%,#eef3ff 45%,#c3d2f3 100%);box-shadow:0 24px 50px -24px rgba(3,12,60,.55)}
+.dp-ban{position:relative;aspect-ratio:600/212;background:#1f315d}
+.dp-ban>img{width:100%;height:100%;object-fit:cover}
+.dp-av{position:absolute;left:4.7%;top:57%;width:26%;aspect-ratio:1;border-radius:50%;background:#fff;padding:3.2%}
+.dp-av .in{position:relative;width:100%;height:100%;border-radius:50%;background:var(--key);display:grid;place-items:center}
+.dp-av .in .mark{width:62%;height:62%;color:#fff}
+.dp-av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dp-dot{position:absolute;right:2%;bottom:2%;width:26%;aspect-ratio:1;border-radius:50%;background:#80848e;border:5px solid #fff;display:none}
+.dp[data-st] .dp-dot{display:block}
+.dp[data-st=online] .dp-dot{background:#23a55a}.dp[data-st=idle] .dp-dot{background:#f0b232}.dp[data-st=dnd] .dp-dot{background:#f23f43}
+.dp-body{padding:calc(10.8% + 14px) 18px 18px}
+.dp-name{font:28px/1.1 "Dela Gothic One",sans-serif;margin:0;background:linear-gradient(90deg,var(--n1,#145aff),var(--n2,#4f86ff));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.dp-user{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:15px;color:#3a4670}
+.dp-user .dps{display:none;align-items:center;gap:6px;font-weight:700}
+.dp[data-st] .dp-user .dps{display:inline-flex}
+.dp-user .dps::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#80848e)}
+.dp-cs{margin:12px 0 0;display:inline-flex;align-items:center;gap:8px;max-width:100%;background:#fff;border-radius:14px;padding:8px 12px;font-size:15px;box-shadow:0 1px 0 rgba(11,22,56,.08)}
+.dp-cs img{width:18px;height:18px}
+.dp-sec{margin-top:14px;background:rgba(255,255,255,.62);border-radius:14px;padding:14px}
+.dp-sec h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#3a4670}
+.bio b{display:block;font-weight:800;font-style:italic;font-size:16px}
+.bio ul{list-style:none;margin:8px 0;padding:0 0 0 12px;border-left:3px solid #9aa6c8;display:grid;gap:2px}
+.bio li{font-size:15px}
+.bio q{display:block;font-style:italic;font-size:15px;quotes:none;margin-top:10px}
+.bio .by{font-size:15px}
+.dp-meta{display:flex;gap:6px;margin-top:12px;font-size:14px;color:#3a4670}
+.dp-meta b{color:#0b1638}
+.dp-act{display:flex;gap:12px;align-items:center}
+.dp-act .art{width:60px;height:60px;border-radius:10px;flex:none;object-fit:cover;background:#dfe6f7}
+.dp-act .t{flex:1;font-size:14px;line-height:1.35;color:#3a4670}
+.dp-act .t b{display:block;color:#0b1638;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-act .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;border-radius:4px;background:#cfd8ee;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#1846e8;width:0}
+.times{display:flex;justify-content:space-between;font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+.dp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dp-btns .btn{min-height:46px;font-size:15px;flex:1 1 auto}
+.b-blurple{background:#5865f2;color:#fff}.b-blurple:hover{background:#4752c4}
+.b-soft{background:#fff;color:#0b1638;border-color:#cfd8ee}.b-soft:hover{border-color:#5865f2}
+.b-blurple svg{width:20px;height:20px;fill:currentColor}
+.dp [hidden]{display:none!important}
+.mail{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.28);border-radius:16px;padding:14px 16px;flex-wrap:wrap}
+.mail .ico{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.mail div{flex:1}
+.mail small{display:block;opacity:.85;font-size:14px}
+.mail b{font-size:18px;overflow-wrap:anywhere}
+.mail button{background:var(--sun);color:#0a1640;border:0;border-radius:999px;min-height:44px;padding:0 18px;font:700 15px Figtree,sans-serif;cursor:pointer}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--key);outline:none}
+form .btn{grid-column:1/-1;background:var(--key);color:#fff;min-height:54px;font-size:17px}
+form .btn:hover{background:var(--key2)}
+#msg{grid-column:1/-1;margin:0;font-size:15px;color:var(--soft);min-height:1.5em}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.dp-name{font-size:24px}}
+</style>
+<section class="band key contact" id="contact">
+  <div class="wave top" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50C240 100 480 0 720 50S1200 0 1440 50 1920 0 2160 50 2640 0 2880 50V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
+  <div class="wrap">
+    <div>
+      <h2 data-rv data-t="cH">Got footage? Let's talk.</h2>
+      <p class="lede" data-rv style="--d:.08s" data-t="cP">Send a few lines about your video and your deadline. I'll reply with a plan and a fixed quote.</p>
+      <article class="dp" id="dp" data-rv style="--d:.14s" aria-label="Discord profile">
+        <div class="dp-ban"><img id="dpBan" alt="" hidden>
+          <div class="dp-av"><div class="in"><span class="mark"></span><img id="dpAv" alt="" hidden></div><i class="dp-dot"></i></div>
+        </div>
+        <div class="dp-body">
+          <h3 class="dp-name" id="dpName">Blueyy</h3>
+          <div class="dp-user"><span id="dpUser">blueyy</span><span class="dps" id="dpSt"></span></div>
+          <p class="dp-cs" id="dpCs" hidden></p>
+          <div class="dp-sec" id="dpActSec" hidden><h4 id="dpActK"></h4><div class="dp-act" id="dpAct"></div></div>
+          <div class="dp-sec">
+            <h4 data-t="about">About me</h4>
+            <div class="bio"><b>Community Manager &amp; Marketing Lead</b><ul><li>🗣️ <strong>1.7M+</strong> Contributed followers</li><li>✨ <strong>100M+</strong> Social views</li></ul><q>"Être faible n'est pas une honte. Mais le rester, si."</q><span class="by">- Fuegoleon Vermillion</span></div>
+            <div class="dp-meta"><span data-t="since">Member since</span><b id="dpSince">Oct 25, 2018</b></div>
+          </div>
+          <div class="dp-btns"><a class="btn b-blurple" href="https://discord.com/users/504956225268613120" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span data-t="dMsg">Message on Discord</span></a><button class="btn b-soft" type="button" data-copy="blueyy" data-t="dCopy">Copy username</button></div>
+        </div>
+      </article>
+      <div class="mail" data-rv style="--d:.2s"><span class="ico"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3" fill="none" stroke="#1846e8" stroke-width="2"/><path d="M2 3l10 7 10-7" fill="none" stroke="#1846e8" stroke-width="2"/></svg></span><div><small data-t="email">Email</small><b>contact@blueyyvfx.com</b></div><button type="button" data-copy="contact@blueyyvfx.com" data-t="copy">Copy</button></div>
+    </div>
+    <form id="form" novalidate data-rv style="--d:.1s">
+      <div class="f"><label for="fn" data-t="fName">Your name</label><input id="fn" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="fc" data-t="fChan">Channel link</label><input id="fc" name="channel" placeholder="youtube.com/@yourchannel"></div>
+      <div class="f"><label for="ft" data-t="fType">What do you need?</label><select id="ft" name="type"><option value="intro">Intro</option><option value="motion">Motion design</option><option value="edit" data-t="p3h">Full edit</option><option value="other" data-t="oOther">Something else</option></select></div>
+      <div class="f"><label for="fd">Deadline</label><input id="fd" name="deadline" data-tp="fDeadPh" placeholder="e.g. end of January"></div>
+      <div class="f full"><label for="fm" data-t="fAbout">About the video</label><textarea id="fm" name="message" required data-tp="fAboutPh" placeholder="Topic, length, style you like, links to references..."></textarea></div>
+      <button class="btn" type="submit" data-t="fSend">Send request</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{padding:28px max(5vw,16px);background:var(--key);color:#fff;border-top:1px solid rgba(255,255,255,.18)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer nav a{text-decoration:none;opacity:.88}footer nav a:hover{opacity:1;text-decoration:underline}
+footer .logo .mark{width:34px;height:34px}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Blueyy"><span class="mark"></span>blueyy</a>
+    <nav aria-label="Footer"><a href="#work" data-t="nWork">Work</a><a href="#reviews" data-t="nReviews">Reviews</a><a href="#pricing" data-t="nPricing">Pricing</a><a href="#contact">Contact</a></nav>
+    <span>© <span id="yr">2026</span> Blueyy. <span data-t="foot">Video editing and motion design.</span></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad=n=>String(n).padStart(2,"0");
+
+const T={
+en:{nWork:"Work",nCreators:"Creators",nReviews:"Reviews",nPricing:"Pricing",nFaq:"FAQ",cta:"Start a project",role:"Video editor and motion designer",
+lede:"I edit videos and design motion for YouTube creators. Intros that set the tone, motion graphics that explain, and full edits for gaming and IRL channels.",
+seeWork:"See the work",st1:"social views on videos I worked on",st2:"followers contributed",st3:"YouTube creators worked with",watch:"Watch",
+crH:"Creators I've worked with",crP:"Gaming and IRL channels across French YouTube. Hover to pause, click to visit.",
+wH:"Selected work",wP:"From a few seconds of intro to every animated graphic in a documentary.",
+sH:"How a project runs",sP:"You stay in the loop from the brief to the export. I send progress as I go, so nothing in the final cut is a surprise.",
+s1h:"Brief",s1p:"Your footage, references and deadline. I ask until I get the vibe.",s2h:"First cut",s2p:"A full draft in your channel's style, with live updates along the way.",
+s3h:"Revisions",s3p:"Your notes, applied fast. Two rounds included.",s4h:"Delivery",s4p:"Upload-ready export, on time, in the format you need.",
+rH:"What creators say",rP:"Written by the creators themselves, in French. Translations shown, tap Original to read their words.",trOrig:"Original",trTrans:"Translation",
+pH:"Pricing",pP:"Starting rates in euros. Every project gets a fixed quote before work begins, based on length, deadline and how much animation it needs.",
+from:"from",rev2:"Two revision rounds",p1d:"A short animated opener built around your channel, the part that decides if people keep watching.",p1a:"5 to 20 seconds",p1b:"Custom animation and sound design",p1c:"Ready in about 3 to 5 days",p1btn:"Ask for an intro",
+spec:"Blueyy's speciality",p2d:"Titles, maps, callouts and animated explainers layered on your edit, like the full motion pass on Aywen's documentary.",p2a:"Matches your existing style",p2b:"Animated graphics for the whole video",p2c:"Live progress updates",p2btn:"Ask for motion design",
+p3h:"Full edit",p3d:"Raw footage in, upload-ready video out. Gaming or IRL, long form.",p3a:"Cut, pacing, sound and captions",p3b:"Motion graphics included",p3c:"Deadline agreed up front",p3btn:"Ask for a full edit",
+pNote:"Sample rates for this draft. Set your own before going live.",
+fH:"Questions",fP:"Something else on your mind? Message me on Discord, I usually answer the same day.",fBtn:"Get in touch",
+cH:"Got footage? Let's talk.",cP:"Send a few lines about your video and your deadline. I'll reply with a plan and a fixed quote.",
+about:"About me",since:"Member since",dMsg:"Message on Discord",dCopy:"Copy username",email:"Email",copy:"Copy",copied:"Copied",
+fName:"Your name",fChan:"Channel link",fType:"What do you need?",oOther:"Something else",fDeadPh:"e.g. end of January",fAbout:"About the video",fAboutPh:"Topic, length, style you like, links to references...",fSend:"Send request",
+errForm:"Add your name and a few words about the video so I can reply.",okForm:"Your email app should open with the request filled in. If it doesn't, write to contact@blueyyvfx.com or message blueyy on Discord.",
+subj:"request from",foot:"Video editing and motion design.",
+online:"Online",idle:"Idle",dnd:"Do not disturb",offline:"Offline",spotify:"Listening to Spotify",by:"by",elapsed:"elapsed",
+v0:"Playing",v1:"Streaming",v2:"Listening to",v3:"Watching",v5:"Competing in",subs:"subscribers",ytc:"YouTube creator"},
+fr:{nWork:"Projets",nCreators:"Créateurs",nReviews:"Avis",nPricing:"Tarifs",nFaq:"FAQ",cta:"Lancer un projet",role:"Monteur vidéo et motion designer",
+lede:"Je monte des vidéos et je fais du motion design pour les créateurs YouTube. Des intros qui donnent le ton, des animations qui expliquent, et des montages complets pour les chaînes gaming et IRL.",
+seeWork:"Voir les projets",st1:"vues sur les vidéos que j'ai travaillées",st2:"abonnés apportés",st3:"créateurs YouTube accompagnés",watch:"Regarder",
+crH:"Ils m'ont fait confiance",crP:"Des chaînes gaming et IRL du YouTube français. Survole pour mettre en pause, clique pour visiter.",
+wH:"Sélection de projets",wP:"De quelques secondes d'intro à toutes les animations d'un documentaire.",
+sH:"Comment se passe un projet",sP:"Tu restes dans la boucle du brief à l'export. Je t'envoie l'avancement au fur et à mesure, donc rien ne te surprend dans le montage final.",
+s1h:"Brief",s1p:"Tes rushs, tes références et ta deadline. Je pose des questions jusqu'à capter le style.",s2h:"Premier montage",s2p:"Une première version complète dans le style de ta chaîne, avec des updates en direct.",
+s3h:"Retours",s3p:"Tes retours, appliqués vite. Deux séries incluses.",s4h:"Livraison",s4p:"Un export prêt à publier, dans les temps, au format qu'il te faut.",
+rH:"Ce qu'en disent les créateurs",rP:"Écrit par les créateurs eux-mêmes.",trOrig:"Original",trTrans:"Traduction",
+pH:"Tarifs",pP:"Tarifs de départ en euros. Chaque projet a un devis fixe avant de commencer, selon la durée, la deadline et la quantité d'animation.",
+from:"à partir de",rev2:"Deux séries de retours",p1d:"Une courte ouverture animée pensée pour ta chaîne, le moment qui décide si les gens restent.",p1a:"5 à 20 secondes",p1b:"Animation et sound design sur mesure",p1c:"Prête en 3 à 5 jours environ",p1btn:"Demander une intro",
+spec:"La spécialité de Blueyy",p2d:"Titres, cartes, annotations et explications animées par-dessus ton montage, comme tout le motion du documentaire d'Aywen.",p2a:"Respecte ton style existant",p2b:"Des animations sur toute la vidéo",p2c:"Suivi de l'avancement en direct",p2btn:"Demander du motion design",
+p3h:"Montage complet",p3d:"Tu envoies les rushs, tu reçois une vidéo prête à publier. Gaming ou IRL, format long.",p3a:"Découpe, rythme, son et sous-titres",p3b:"Motion design inclus",p3c:"Deadline fixée dès le départ",p3btn:"Demander un montage",
+pNote:"Tarifs d'exemple pour ce brouillon. À remplacer avant la mise en ligne.",
+fH:"Questions",fP:"Une autre question ? Écris-moi sur Discord, je réponds en général dans la journée.",fBtn:"Me contacter",
+cH:"Des rushs ? On en parle.",cP:"Envoie quelques lignes sur ta vidéo et ta deadline. Je te réponds avec un plan et un devis fixe.",
+about:"À propos de moi",since:"Membre depuis",dMsg:"Écrire sur Discord",dCopy:"Copier le pseudo",email:"E-mail",copy:"Copier",copied:"Copié",
+fName:"Ton nom",fChan:"Lien de ta chaîne",fType:"Tu as besoin de quoi ?",oOther:"Autre chose",fDeadPh:"ex. fin janvier",fAbout:"À propos de la vidéo",fAboutPh:"Sujet, durée, style qui te plaît, liens de références...",fSend:"Envoyer la demande",
+errForm:"Ajoute ton nom et quelques mots sur la vidéo pour que je puisse répondre.",okForm:"Ton app mail devrait s'ouvrir avec la demande remplie. Sinon, écris à contact@blueyyvfx.com ou à blueyy sur Discord.",
+subj:"demande de",foot:"Montage vidéo et motion design.",
+online:"En ligne",idle:"Inactif",dnd:"Ne pas déranger",offline:"Hors ligne",spotify:"Écoute Spotify",by:"de",elapsed:"écoulées",
+v0:"Joue à",v1:"En stream",v2:"Écoute",v3:"Regarde",v5:"En compétition sur",subs:"abonnés",ytc:"Créateur YouTube"}};
+let lang="en";try{lang=localStorage.getItem("blueyy-lang")||(navigator.language||"").slice(0,2)}catch(e){}
+if(!T[lang])lang="en";
+const t=k=>T[lang][k]??T.en[k]??k;
+
+const U=(id,w,hgt)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${hgt}&fit=crop&crop=entropy&auto=format&q=70`;
+const CAT_AV=["1514888286974-6c03e2ca1dba","1592194996308-7b43878e84a6","1573865526739-10659fec78a5","1543852786-1cf6624b9987","1561948955-570b270e7c36","1596854372407-baba7fef6e51","1574144611937-0df059b5ef3e","1778110673829-bf5c90c245f9","1541781774459-bb2af2f05b55","1618826411640-d6df44dd3f7a","1494256997604-768d1f608cac","1638947693941-669835e07b4c"];
+const CAT_TH=["1606225457115-9b0de873c5db","1757971979463-ca54b4f01dd6","1757557609803-e92e8497c029","1782481091163-ace8ae21ede8","1571566882372-1598d88abd90","1766213768684-f5c8f6cd782b"];
+const C=CAT_AV.map((id,i)=>({n:"test"+(i+1),h:"",subs:"temp"+(30+i*5),r:"temp",img:U(id,300,300)}));
+const W=CAT_TH.map((id,i)=>({id:"",tag:"temp",t:"test"+(i+1),n:i<2?"temp"+(i+1):"",d:"temp"+(20+i*7),big:i<2,img:U(id,i<2?1100:600,i<2?619:338)}));
+const F=Array.from({length:6},(_,i)=>({q:"test"+(i+1),a:"temp"+(35+i)}));
+
+const R=[
+ {n:"Chocoh",h:"Chocohoff",subs:"2.57M",w:1,fr:"J'ai jamais donné d'avis comme ça donc ça a de la valeur. Sur toutes les commandes effectuées, il a toujours été parfait ! Très réactif, il comprend tout direct (même quand j'explique à moitié), il se donne grave à fond et il a toujours l'œil sur le petit détail en plus. Franchement, trop contente de bosser avec lui, c'est une pépite",en:"I've never left a review like this before, so it means something. On every single order he's been perfect! Super responsive, he gets it straight away (even when I only half explain), he goes all in and always has an eye for that extra little detail. Honestly, so happy to work with him, he's a gem."},
+ {n:"Peurle",h:"Peurle",subs:"152K",fr:"Très bon monteur qui se la donne pour vous rendre le meilleur taf possible ! Il est cool et fait l'effort de comprendre votre demande. Je le recommande très fort",en:"A really good editor who goes all out to give you the best work possible! He's easy to work with and makes the effort to understand what you want. I highly recommend him."},
+ {n:"CIT",h:"CITlevrai",subs:"752K",fr:"Une personne à l'écoute, montage clean et se donne à fond, je vous le recommande",en:"He listens, his edits are clean and he gives it everything. I recommend him."},
+ {n:"Aywen",h:"Aywen",subs:"367K",w:1,fr:"À l'écoute et fiable, Blueyy est très chaud en motion design. Il a su respecter notre style de montage et les deadlines de notre projet, je recommande sans souci !",en:"Attentive and reliable, Blueyy is seriously good at motion design. He stuck to our editing style and our project deadlines. I recommend him without hesitation!"},
+ {n:"SlydiZz",h:"SlydiZz",subs:"",w:1,fr:"Franchement, le taff de Blueyy est incroyable. Il m'a fait une intro captivante et il a été réactif. J'avais rien à dire sur l'intro, aucun retour, tout était nickel",en:"Honestly, Blueyy's work is incredible. He made me a captivating intro and was really responsive. I had nothing to say about the intro, no notes at all, everything was spot on."},
+ {n:"BeOnePourcent",h:"BeOnePourcent",subs:"742K",fr:"Bonne expérience dans le montage, respecte les deadlines et prévient de ce qu'il fait en direct, un régal !",en:"Solid editing experience, meets deadlines and keeps you posted on what he's doing as he goes. A treat!"}];
+const ini=n=>{const s=n.replace(/[^A-Za-z0-9]/g,"");return s.slice(0,s.length<=3?s.length:2).toUpperCase()};
+const shown={};
+
+
+function renderLists(){
+ const card=(c,i,hide)=>`<a class="cc" href="${c.h?`https://www.youtube.com/@${esc(c.h)}`:"#creators"}"${c.h?' target="_blank" rel="noopener"':""}${hide?' tabindex="-1"':""}><div class="pic"><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(c.n)}</b><span class="subs">${esc(c.subs)}</span><small>${esc(c.r)}</small></a>`;
+ $("#marq").innerHTML=`<div class="row">${C.map((c,i)=>card(c,i)).join("")}</div><div class="row" aria-hidden="true">${C.map((c,i)=>card(c,i,1)).join("")}</div>`;
+ $("#vg").innerHTML=W.map((v,i)=>`<a class="v${v.big?" big":""}" data-rv style="--d:${(v.big?i:(i-2)%4)*.06}s" href="${v.id?`https://youtu.be/${esc(v.id)}`:"#work"}"${v.id?' target="_blank" rel="noopener"':""}><div class="th"><img loading="lazy" src="${esc(v.img)}" alt="" style="object-fit:cover" onerror="this.remove()"><span class="tag">${esc(v.tag)}</span></div><h3>${esc(v.t)}</h3><p>${v.n?`<span class="n">${esc(v.n)}</span>. `:""}${esc(v.d)}</p></a>`).join("");
+ $("#faqList").innerHTML=F.map((f,i)=>`<details${i?"":" open"}><summary>${esc(f.q)}</summary><div class="a"><p>${esc(f.a)}</p></div></details>`).join("");
+ bindFaq();renderReviews()}
+function renderReviews(){
+ $("#rvw").innerHTML=R.map((r,i)=>{const orig=!!shown[i]||lang==="fr";return`<figure class="q${r.w?" w":""}" data-rv style="--d:${(i%3)*.06}s"><blockquote lang="${orig?"fr":"en"}">${esc(orig?r.fr:r.en)}</blockquote><figcaption class="by"><span class="av">${esc(ini(r.n))}<img src="assets/creators/${encodeURIComponent(r.n)}.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><a href="https://www.youtube.com/@${esc(r.h)}" target="_blank" rel="noopener">${esc(r.n)}</a><small>${r.subs?esc(r.subs)+" "+t("subs"):t("ytc")}</small></div>${lang==="fr"?"":`<button class="tr" type="button" data-i="${i}">${shown[i]?t("trTrans"):t("trOrig")}</button>`}</figcaption></figure>`}).join("");
+ observe($$("#rvw [data-rv]"),true)}
+$("#rvw").addEventListener("click",e=>{const b=e.target.closest(".tr");if(!b)return;shown[b.dataset.i]=!shown[b.dataset.i];renderReviews()});
+
+function applyLang(){
+ document.documentElement.lang=lang;
+ $$("[data-t]").forEach(el=>{const v=t(el.dataset.t);if(el.tagName==="A"&&el.querySelector("svg")){el.querySelector("span").textContent=v}else if(el.querySelector("[data-t]")){}else el.textContent=v});
+ $$("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+ $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ renderReviews();renderPresence();
+ try{localStorage.setItem("blueyy-lang",lang)}catch(e){}}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;applyLang()}));
+
+let io=null;
+if("IntersectionObserver" in window&&!reduce)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.15});
+function observe(els,now){els.forEach(el=>{if(!io)el.classList.add("in");else if(now&&el.getBoundingClientRect().top<innerHeight)el.classList.add("in");else io.observe(el)})}
+
+function bindFaq(){$$("#faqList details").forEach(d=>{const s=d.querySelector("summary"),a=d.querySelector(".a");s.addEventListener("click",e=>{if(reduce||!a.animate)return;e.preventDefault();
+ if(d.open){a.animate([{height:a.offsetHeight+"px"},{height:"0px"}],{duration:300,easing:"ease-out"}).onfinish=()=>d.open=false}
+ else{d.open=true;a.animate([{height:"0px"},{height:a.offsetHeight+"px"}],{duration:350,easing:"ease-out"})}})})}
+
+
+const intro=$("#intro");
+let seen=false;try{seen=sessionStorage.getItem("blueyy-intro")==="1";sessionStorage.setItem("blueyy-intro","1")}catch(e){}
+const start=()=>{requestAnimationFrame(()=>document.body.classList.add("go"));setTimeout(countUp,500)};
+const endIntro=()=>{if(!intro.isConnected||intro.classList.contains("out"))return;intro.classList.add("out");setTimeout(()=>intro.remove(),400);start()};
+if(seen||reduce){intro.remove();start()}else{intro.addEventListener("click",endIntro);setTimeout(endIntro,1500)}
+function countUp(){if(reduce)return;$$(".stats b[data-n]").forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.dec||0),s=b.dataset.s||"",t0=performance.now();
+ const f=now=>{const p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);b.textContent=(n*e).toFixed(d)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+const nav=$("#nav"),prog=$("#prog"),phd=$("#phd"),tc=$("#tc"),T0=performance.now();
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${scrollY/((h.scrollHeight-h.clientHeight)||1)})`;nav.classList.toggle("solid",scrollY>40)};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+(function tick(now){const s=((now-T0)/1000)%9;phd.style.left=(s/9*100)+"%";const f=Math.floor(s*25);tc.textContent=`00:00:${pad(Math.floor(f/25))}:${pad(f%25)}`;requestAnimationFrame(tick)})(T0);
+
+const DID="504956225268613120",dp=$("#dp");
+let prof=null,pres=null,timer=null;
+const hex=n=>"#"+Number(n).toString(16).padStart(6,"0");
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+pad(m):m)+":"+pad(s%60)};
+const asset=(a,k)=>{if(!k)return"";if(k.startsWith("mp:"))return"https://media.discordapp.net/"+k.slice(3);if(k.startsWith("spotify:"))return"https://i.scdn.co/image/"+k.slice(8);return a.application_id?`https://cdn.discordapp.com/app-assets/${a.application_id}/${k}.png`:""};
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function renderProfile(){if(!prof)return;const u=prof;
+ $("#dpName").textContent=u.global_name||u.username;$("#dpUser").textContent=u.username;
+ const cols=u.display_name_styles&&u.display_name_styles.colors;if(cols&&cols.length){dp.style.setProperty("--n1",hex(cols[0]));dp.style.setProperty("--n2",hex(cols[1]??cols[0]))}
+ if(u.avatar){const a=$("#dpAv");a.src=`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_")?"gif":"png"}?size=256`;a.onload=()=>a.hidden=false}
+ const ban=$(".dp-ban");if(u.banner_color)ban.style.background=u.banner_color;
+ if(u.banner){const b=$("#dpBan");b.src=`https://cdn.discordapp.com/banners/${u.id}/${u.banner}.${u.banner.startsWith("a_")?"gif":"png"}?size=600`;b.onload=()=>b.hidden=false}
+ if(u.createdAt)$("#dpSince").textContent=new Date(u.createdAt).toLocaleDateString(lang==="fr"?"fr-FR":"en-US",{day:"numeric",month:"short",year:"numeric"})}
+function renderPresence(){renderProfile();clearInterval(timer);
+ const d=pres;if(!d||!d.discord_status){delete dp.dataset.st;$("#dpCs").hidden=true;$("#dpActSec").hidden=true;return}
+ dp.dataset.st=d.discord_status;const st=$("#dpSt");st.textContent=t(d.discord_status);st.style.setProperty("--c",{online:"#23a55a",idle:"#f0b232",dnd:"#f23f43"}[d.discord_status]||"#80848e");
+ if(!prof&&d.discord_user){prof={...d.discord_user};renderProfile()}
+ const acts=d.activities||[],cs=acts.find(a=>a.type===4),box=$("#dpCs");box.replaceChildren();
+ if(cs&&(cs.state||cs.emoji)){if(cs.emoji){if(cs.emoji.id){const im=mk("img");im.alt="";im.src=`https://cdn.discordapp.com/emojis/${cs.emoji.id}.${cs.emoji.animated?"gif":"png"}`;box.append(im)}else box.append(mk("span","",cs.emoji.name))}if(cs.state)box.append(mk("span","",cs.state));box.hidden=false}else box.hidden=true;
+ const sec=$("#dpActSec"),act=$("#dpAct");act.replaceChildren();
+ const sp=d.listening_to_spotify&&d.spotify,g=acts.find(a=>a.type!==4&&a.name!=="Spotify");
+ if(sp){$("#dpActK").textContent=t("spotify");const art=mk("img","art");art.alt="";if(sp.album_art_url)art.src=sp.album_art_url;const tx=mk("div","t");tx.append(mk("b","",sp.song),mk("span","",t("by")+" "+sp.artist));
+  const bar=mk("div","bar"),fill=mk("i");bar.append(fill);const tm=mk("div","times"),a1=mk("span"),a2=mk("span");tm.append(a1,a2);tx.append(bar,tm);act.append(art,tx);
+  const s=sp.timestamps.start,e=sp.timestamps.end,up=()=>{const now=Date.now();fill.style.width=Math.min(100,(now-s)/(e-s)*100)+"%";a1.textContent=mmss(now-s);a2.textContent=mmss(e-s)};up();timer=setInterval(up,1000);sec.hidden=false}
+ else if(g){$("#dpActK").textContent=(t("v"+g.type)||t("v0"))+" "+g.name;const src=asset(g,g.assets&&g.assets.large_image);if(src){const art=mk("img","art");art.alt="";art.src=src;art.onerror=()=>art.remove();act.append(art)}
+  const tx=mk("div","t");if(g.details)tx.append(mk("b","",g.details));if(g.state)tx.append(mk("span","",g.state));
+  if(g.timestamps&&g.timestamps.start){const el=mk("span");tx.append(el);const up=()=>el.textContent=mmss(Date.now()-g.timestamps.start)+" "+t("elapsed");up();timer=setInterval(up,1000)}
+  act.append(tx);sec.hidden=false}
+ else sec.hidden=true}
+fetch("https://japi.rest/discord/v1/user/"+DID).then(r=>r.json()).then(j=>{if(j&&j.data){prof=j.data;renderProfile()}}).catch(()=>{});
+let ws=null,hb=null;
+function socket(){try{ws=new WebSocket("wss://api.lanyard.rest/socket")}catch(e){return}
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.op===1){clearInterval(hb);hb=setInterval(()=>ws.readyState===1&&ws.send('{"op":3}'),m.d.heartbeat_interval);ws.send(JSON.stringify({op:2,d:{subscribe_to_id:DID}}))}
+  else if(m.op===0&&(m.t==="INIT_STATE"||m.t==="PRESENCE_UPDATE")&&m.d&&m.d.discord_status){pres=m.d;renderPresence()}};
+ ws.onclose=()=>{clearInterval(hb);setTimeout(socket,8000)}}
+function lanyard(){fetch("https://api.lanyard.rest/v1/users/"+DID).then(r=>r.json()).then(j=>{if(j.success){pres=j.data;renderPresence();socket()}else setTimeout(lanyard,60000)}).catch(()=>setTimeout(lanyard,60000))}
+lanyard();
+
+renderLists();applyLang();observe($$("[data-rv]"));
+
+const ft=$("#ft");
+$$("[data-pick]").forEach(a=>a.addEventListener("click",()=>{ft.value=a.dataset.pick}));
+$$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const sp=b.querySelector("span")||b,o=sp.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);sp.textContent=t("copied")}catch(e){sp.textContent=b.dataset.copy}setTimeout(()=>sp.textContent=o,1600)}));
+const f=$("#form"),msg=$("#msg");
+f.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+ if(!d.name.trim()||!d.message.trim()){msg.textContent=t("errForm");(d.name.trim()?f.message:f.name).focus();return}
+ const type=ft.options[ft.selectedIndex].text;
+ const body=`Name: ${d.name}\nChannel: ${d.channel||"-"}\nProject: ${type}\nDeadline: ${d.deadline||"-"}\n\n${d.message}`;
+ location.href=`mailto:contact@blueyyvfx.com?subject=${encodeURIComponent(type+" "+t("subj")+" "+d.name)}&body=${encodeURIComponent(body)}`;
+ msg.textContent=t("okForm")});
+$("#yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
