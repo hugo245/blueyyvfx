@@ -18,6 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -398,7 +400,13 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 .vm-yt{color:#fff;background:rgba(255,255,255,.14)}.vm-yt:hover{background:rgba(255,255,255,.24)}
 .vm-x{background:var(--sun);color:#0a1640}
 .vm-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vm-frame{background:#000 center/cover no-repeat}
+.vm-frame::before{content:"";position:absolute;inset:0;background:rgba(3,8,30,.45)}
+.vm-frame::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite}
+.vm-frame.ready::before,.vm-frame.ready::after{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0;transition:opacity .35s ease}
+.vm-frame.ready iframe{opacity:1}
 @keyframes vmIn{from{opacity:0}}
 @keyframes vmUp{from{opacity:0;transform:translateY(16px) scale(.98)}}
 body.lock{overflow:hidden}
@@ -576,9 +584,11 @@ applyLang();observe($$("[data-rv]"));
 fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists()}).catch(()=>{});
 
 const vm=$("#vm"),vmFrame=$("#vmFrame");let vmBack=null;
-function openVideo(id){vmBack=document.activeElement;const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";vmFrame.replaceChildren(f);$("#vmYt").href="https://youtu.be/"+id;vm.hidden=false;document.body.classList.add("lock");$("#vmX").focus()}
+function openVideo(id){vmBack=document.activeElement;vmFrame.classList.remove("ready");vmFrame.style.backgroundImage=`url(https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg)`;const f=document.createElement("iframe");f.addEventListener("load",()=>vmFrame.classList.add("ready"));f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";vmFrame.replaceChildren(f);$("#vmYt").href="https://youtu.be/"+id;vm.hidden=false;document.body.classList.add("lock");$("#vmX").focus()}
 function closeVideo(){if(vm.hidden)return;vmFrame.replaceChildren();vm.hidden=true;document.body.classList.remove("lock");if(vmBack)vmBack.focus()}
 const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();openVideo(a.href.split("youtu.be/")[1].split(/[?#]/)[0])};
+let warmed=false;const warm=()=>{if(warmed)return;warmed=true;["https://www.youtube-nocookie.com","https://www.google.com","https://googleads.g.doubleclick.net","https://static.doubleclick.net","https://i.ytimg.com"].forEach(u=>{const l=document.createElement("link");l.rel="preconnect";l.href=u;l.crossOrigin="";document.head.append(l)});const p=document.createElement("link");p.rel="prefetch";p.href="https://www.youtube-nocookie.com/embed/";document.head.append(p)};
+["pointerover","focusin","touchstart"].forEach(ev=>{$("#vg").addEventListener(ev,warm,{passive:true});$("#monLink").addEventListener(ev,warm,{passive:true})});
 $("#vg").addEventListener("click",vidClick);$("#monLink").addEventListener("click",vidClick);
 $("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm)closeVideo()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo();if(e.key==="Tab"&&!vm.hidden){const fs=[$("#vmYt"),$("#vmX")];if(!fs.includes(document.activeElement)){e.preventDefault();fs[0].focus()}}});
