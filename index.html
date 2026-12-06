@@ -393,7 +393,7 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 
 <style>
 .vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
-.vm-bg{position:absolute;inset:0;background:rgba(3,8,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vm-bg{position:absolute;inset:0;background:rgba(3,8,30,.9)}
 .vm[hidden]{display:none}
 .vm-box{position:relative;width:min(1100px,100%)}
 .vm-top{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:10px}
@@ -407,7 +407,8 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 .vm-frame.ready::before,.vm-frame.ready::after{display:none}
 @keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
 @keyframes breathe{50%{background:rgba(3,8,30,.5)}}
-.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0;transition:opacity .6s ease}
+.vm-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;opacity:0;transition:opacity .35s ease}
+.vm-frame.anim{will-change:transform}
 .vm-frame.ready iframe{opacity:1}
 body.lock{overflow:hidden}
 footer{padding:28px max(5vw,16px);background:var(--key);color:#fff;border-top:1px solid rgba(255,255,255,.18)}
@@ -585,35 +586,42 @@ applyLang();observe($$("[data-rv]"));
 fetch("live.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{LIVE=j;renderLists()}).catch(()=>{});
 
 const vm=$("#vm"),vmFrame=$("#vmFrame");let vmBack=null;
-let vmFrom=null,vmBusy=false;const EZ="cubic-bezier(.22,1,.36,1)";
+let vmFrom=null,vmBusy=false,pre=null;const EZ="cubic-bezier(.22,1,.36,1)";
 const flip=(el,from)=>{const a=from.getBoundingClientRect(),b=el.getBoundingClientRect();return`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`};
 const onScreen=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight};
+const yt=(f,fn)=>{try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*")}catch(e){}};
+function prepare(id){if(pre&&pre.id===id)return pre;
+ const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1`;
+ f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";
+ pre={id,f,loaded:false,wantPlay:false};const p=pre;
+ f.addEventListener("load",()=>{p.loaded=true;setTimeout(()=>{if(pre===p){vmFrame.classList.add("ready");if(p.wantPlay)yt(f,"playVideo")}},250)});
+ vmFrame.classList.remove("ready");vmFrame.replaceChildren(f);return p}
 function openVideo(id,from){vmBack=document.activeElement;vmFrom=from||null;
  const img=from&&from.querySelector("img");const src=img&&img.complete&&img.naturalWidth>120?img.currentSrc:`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
- vmFrame.classList.remove("ready");vmFrame.style.backgroundImage=`url("${src}")`;
- const f=document.createElement("iframe");f.addEventListener("load",()=>setTimeout(()=>vmFrame.classList.add("ready"),400));
- f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="YouTube video";
+ vmFrame.style.backgroundImage=`url("${src}")`;const p=prepare(id);
  $("#vmYt").href="https://youtu.be/"+id;vm.hidden=false;document.body.classList.add("lock");
- if(!reduce&&vmFrame.animate){
-  $("#vmBg").animate([{opacity:0},{opacity:1}],{duration:420,easing:"ease-out"});
-  $(".vm-top").animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:360,delay:260,easing:EZ,fill:"backwards"});
+ const play=()=>{p.wantPlay=true;if(p.loaded)yt(p.f,"playVideo")};
+ if(!reduce&&vmFrame.animate){vmFrame.classList.add("anim");
+  $("#vmBg").animate([{opacity:0},{opacity:1}],{duration:380,easing:"ease-out"});
+  $(".vm-top").animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:320,delay:240,easing:EZ,fill:"backwards"});
   const kf=onScreen(from)?[{transformOrigin:"0 0",transform:flip(vmFrame,from)},{transformOrigin:"0 0",transform:"none"}]:[{opacity:0,transform:"scale(.94)"},{opacity:1,transform:"none"}];
-  vmFrame.animate(kf,{duration:560,easing:EZ}).finished.then(()=>{if(!vm.hidden&&!vmFrame.firstChild)vmFrame.replaceChildren(f)});
-  setTimeout(()=>{if(!vm.hidden&&!vmFrame.contains(f))vmFrame.replaceChildren(f)},180)}
- else vmFrame.replaceChildren(f);
+  vmFrame.animate(kf,{duration:480,easing:EZ}).finished.then(()=>{vmFrame.classList.remove("anim");play()})}
+ else play();
  $("#vmX").focus({preventScroll:true})}
 function closeVideo(){if(vm.hidden||vmBusy)return;
- const done=()=>{vm.hidden=true;vmBusy=false;vmFrame.replaceChildren();vmFrame.classList.remove("ready");document.body.classList.remove("lock");if(vmBack)vmBack.focus({preventScroll:true})};
- vmFrame.classList.remove("ready");
+ if(pre){pre.wantPlay=false;yt(pre.f,"pauseVideo")}
+ const done=()=>{vm.hidden=true;vmBusy=false;vmFrame.classList.remove("anim");document.body.classList.remove("lock");if(vmBack)vmBack.focus({preventScroll:true});[vmFrame,$("#vmBg"),$(".vm-top")].forEach(el=>el.getAnimations().forEach(a=>a.cancel()))};
  if(reduce||!vmFrame.animate){done();return}
- vmBusy=true;setTimeout(()=>vmFrame.replaceChildren(),120);
- $("#vmBg").animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-in",fill:"forwards"});
- $(".vm-top").animate([{opacity:1},{opacity:0}],{duration:150,fill:"forwards"});
+ vmBusy=true;vmFrame.classList.add("anim");
+ $("#vmBg").animate([{opacity:1},{opacity:0}],{duration:340,easing:"ease-in",fill:"forwards"});
+ $(".vm-top").animate([{opacity:1},{opacity:0}],{duration:140,fill:"forwards"});
  const kf=onScreen(vmFrom)?[{transformOrigin:"0 0",transform:"none"},{transformOrigin:"0 0",transform:flip(vmFrame,vmFrom)}]:[{opacity:1,transform:"none"},{opacity:0,transform:"scale(.94)"}];
- vmFrame.animate(kf,{duration:440,easing:EZ,fill:"forwards"}).finished.then(()=>{done();vmFrame.getAnimations().forEach(a=>a.cancel());$("#vmBg").getAnimations().forEach(a=>a.cancel());$(".vm-top").getAnimations().forEach(a=>a.cancel())})}
+ vmFrame.animate(kf,{duration:400,easing:EZ,fill:"forwards"}).finished.then(done)}
+let hoverT=null;const vidOf=a=>a&&a.href&&a.href.includes("youtu.be/")?a.href.split("youtu.be/")[1].split(/[?#]/)[0]:null;
+const intent=e=>{const a=e.target.closest&&e.target.closest('a[href*="youtu.be/"]');const id=vidOf(a);if(!id||!vm.hidden)return;clearTimeout(hoverT);hoverT=setTimeout(()=>prepare(id),e.type==="touchstart"?0:90)};
+["pointerover","focusin","touchstart"].forEach(ev=>{$("#vg").addEventListener(ev,intent,{passive:true});$("#monLink").addEventListener(ev,intent,{passive:true})});
+if("IntersectionObserver" in window){const wio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&LIVE.videos[0]&&!pre){prepare(LIVE.videos[0].id);wio.disconnect()}},{rootMargin:"200px"});wio.observe($("#work"))}
 const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();openVideo(a.href.split("youtu.be/")[1].split(/[?#]/)[0],a.querySelector(".th")||a.closest(".screen"))};
-let warmed=false;const warm=()=>{if(warmed)return;warmed=true;["https://www.youtube-nocookie.com","https://www.google.com","https://googleads.g.doubleclick.net","https://static.doubleclick.net","https://i.ytimg.com"].forEach(u=>{const l=document.createElement("link");l.rel="preconnect";l.href=u;l.crossOrigin="";document.head.append(l)});const p=document.createElement("link");p.rel="prefetch";p.href="https://www.youtube-nocookie.com/embed/";document.head.append(p)};
-["pointerover","focusin","touchstart"].forEach(ev=>{$("#vg").addEventListener(ev,warm,{passive:true});$("#monLink").addEventListener(ev,warm,{passive:true})});
 $("#vg").addEventListener("click",vidClick);$("#monLink").addEventListener("click",vidClick);
 $("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm||e.target.id==="vmBg")closeVideo()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo();if(e.key==="Tab"&&!vm.hidden){const fs=[$("#vmYt"),$("#vmX")];if(!fs.includes(document.activeElement)){e.preventDefault();fs[0].focus()}}});
