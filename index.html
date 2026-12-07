@@ -185,7 +185,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cc b{font:21px/1.15 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc .subs{color:var(--sun);font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
 .pf{width:16px;height:16px;flex:none}
-.cc .two{display:flex;gap:6px;opacity:.75;margin-top:2px}.cc .two .pf{width:15px;height:15px}
 .cp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
 .cp[hidden]{display:none}
 .cp-bg{position:absolute;inset:0;background:rgba(3,8,30,.82)}
@@ -531,7 +530,7 @@ const shown={};
 function renderLists(){
  if(!ORDER||ORDER.length!==LIVE.creators.length){ORDER=LIVE.creators.map((_,i)=>i);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}}
  const cr=ORDER.map(i=>LIVE.creators[i]).filter(Boolean);
- const card=(c,hide,i)=>{const tk=c.tiktok&&c.tt;const href=tk?`https://www.tiktok.com/@${esc(c.tiktok)}`:`https://www.youtube.com/@${esc(c.handle)}`;const stat=tk?`${ICON_TK}${esc(fmt(c.tt.followers))} ${t("followers")}`:c.subs?`${ICON_YT}${esc(fmt(c.subs))} ${t("subs")}`:"@"+esc(c.handle);return`<a class="cc" href="${href}" target="_blank" rel="noopener"${tk?` data-cp="${i}"`:""}${hide?' tabindex="-1"':""}><div class="pic"><span class="ini">${esc(ini(c.name||c.handle))}</span>${c.pfp?`<img src="${esc(c.pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><b>${esc(c.name||c.handle)}</b><span class="subs">${stat}</span>${tk?`<small class="two">${ICON_TK}${ICON_YT}</small>`:""}</a>`};
+ const card=(c,hide,i)=>{const tk=c.tiktok&&c.tt;const href=tk?`https://www.tiktok.com/@${esc(c.tiktok)}`:`https://www.youtube.com/@${esc(c.handle)}`;const stat=tk?`${esc(fmt(c.tt.followers))} ${t("followers")}`:c.subs?`${esc(fmt(c.subs))} ${t("subs")}`:"@"+esc(c.handle);return`<a class="cc" href="${href}" target="_blank" rel="noopener"${tk?` data-cp="${i}"`:""}${hide?' tabindex="-1"':""}><div class="pic"><span class="ini">${esc(ini(c.name||c.handle))}</span>${c.pfp?`<img src="${esc(c.pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><b>${esc(c.name||c.handle)}</b><span class="subs">${stat}</span></a>`};
  $("#marq").innerHTML=cr.length?`<div class="row">${cr.map(c=>card(c,0,LIVE.creators.indexOf(c))).join("")}</div><div class="row" aria-hidden="true">${cr.map(c=>card(c,1,LIVE.creators.indexOf(c))).join("")}</div>`:"";
  if(cr.length){const b=$("#crCount");b.dataset.n=cr.length;if(!b.dataset.counting)b.textContent=cr.length}
  const size=i=>i<2||i>4?" big":"";
