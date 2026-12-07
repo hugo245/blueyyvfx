@@ -18,12 +18,35 @@ async function get(url) {
   return null;
 }
 
+async function tiktok(user) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(`https://www.tiktok.com/@${user}`, {
+        headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "accept-language": "en-US,en;q=0.9" },
+        signal: AbortSignal.timeout(15000)
+      });
+      const html = await r.text();
+      const m = html.match(/<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);
+      if (m) {
+        const ui = JSON.parse(m[1]).__DEFAULT_SCOPE__?.["webapp.user-detail"]?.userInfo;
+        const st = ui?.stats || ui?.statsV2 || {};
+        if (st.followerCount != null) return { followers: Number(st.followerCount), likes: Number(st.heartCount ?? 0) };
+      }
+    } catch {}
+    await sleep(2000 * (i + 1));
+  }
+  console.log(`TikTok @${user}: no data, keeping previous`);
+  return null;
+}
+
 const creators = [];
 for (const c of cfg.creators) {
   const old = (prev.creators || []).find(o => o.id === c.id) || {};
   const j = await get(`https://mixerno.space/api/youtube-channel-counter/user/${c.id}`);
   const u = kv(j?.user), n = kv(j?.counts);
-  creators.push({ ...c, name: u.name || old.name || c.handle, pfp: u.pfp || old.pfp || "", subs: n.apisubscribers || n.subscribers || old.subs || null });
+  const entry = { ...c, name: u.name || old.name || c.handle, pfp: u.pfp || old.pfp || "", subs: n.apisubscribers || n.subscribers || old.subs || null };
+  if (c.tiktok) entry.tt = (await tiktok(c.tiktok)) || old.tt || null;
+  creators.push(entry);
   await sleep(400);
 }
 

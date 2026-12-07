@@ -183,12 +183,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic .ini{position:absolute;inset:0;display:grid;place-items:center;font:40px "Dela Gothic One",sans-serif;color:#fff}
 .cc b{font:21px/1.15 "Dela Gothic One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cc .subs{color:var(--sun);font-weight:800;font-size:18px}
+.cc .subs{color:var(--sun);font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+.pf{width:16px;height:16px;flex:none}
+.cc .two{display:flex;gap:6px;opacity:.75;margin-top:2px}.cc .two .pf{width:15px;height:15px}
+.cp{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
+.cp[hidden]{display:none}
+.cp-bg{position:absolute;inset:0;background:rgba(3,8,30,.82)}
+.cp-box{position:relative;width:min(420px,100%);background:#fff;color:#0a1640;border-radius:22px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cp-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cp-head img,.cp-head .ini{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--key);color:#fff;display:grid;place-items:center;font:22px "Dela Gothic One",sans-serif}
+.cp-head b{font:24px/1.1 "Dela Gothic One",sans-serif;display:block}
+.cp-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#eef2ff;color:#0a1640;font:700 20px Figtree,sans-serif;cursor:pointer}
+.cp-row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:#f2f5ff;text-decoration:none;margin-top:10px;transition:background .2s,transform .2s}
+.cp-row:hover{background:#e4eaff;transform:translateY(-2px)}
+.cp-row .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.cp-row .pi .pf{width:24px;height:24px}
+.cp-row.tk .pi{background:#111}.cp-row.yt .pi{background:#ff0033}
+.cp-row div{flex:1;min-width:0}
+.cp-row strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp-row span{color:#4a5683;font-size:14px}
+.cp-row em{font-style:normal;font-weight:700;font-size:14px;color:var(--key);white-space:nowrap}
 .cc small{font-size:14px;opacity:.8}
 @media (prefers-reduced-motion:reduce){.vp{overflow-x:auto;-webkit-mask:none;mask:none}}
 </style>
   <div class="wrap crs" id="creators">
-    <div class="hd"><h2 data-rv data-t="crH">Creators I've worked with</h2><p data-rv style="--d:.1s" data-t="crP">Gaming and IRL channels across French YouTube. Hover to pause, click to visit.</p></div>
+    <div class="hd"><h2 data-rv data-t="crH">Creators I've worked with</h2><p data-rv style="--d:.1s" data-t="crP">Gaming and IRL channels across French YouTube and TikTok. Hover to slow it down, click a channel to visit.</p></div>
   </div>
   <div class="vp"><div class="marq" id="marq"></div></div>
   <div class="wave" aria-hidden="true"><svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50C240 100 480 0 720 50S1200 0 1440 50 1920 0 2160 50 2640 0 2880 50V100H0Z"/></svg><svg class="w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 60C240 30 480 30 720 60S1200 90 1440 60 1920 30 2160 60 2640 90 2880 60V100H0Z"/></svg><svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 70C240 40 480 100 720 70S1200 40 1440 70 1920 100 2160 70 2640 40 2880 70V100H0Z"/></svg></div>
@@ -425,6 +444,15 @@ footer .logo .mark{width:34px;height:34px}
   </div>
 </div>
 
+<div class="cp" id="cp" hidden role="dialog" aria-modal="true" aria-labelledby="cpName">
+  <div class="cp-bg" id="cpBg"></div>
+  <div class="cp-box" id="cpBox">
+    <button class="cp-x" id="cpX" type="button" aria-label="Close">&times;</button>
+    <div class="cp-head" id="cpHead"></div>
+    <div id="cpRows"></div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Blueyy"><span class="mark"></span>blueyy</a>
@@ -444,7 +472,7 @@ const T={
 en:{nWork:"Work",nCreators:"Creators",nReviews:"Reviews",nFaq:"FAQ",cta:"Start a project",role:"Video editor and motion designer",
 lede:"I edit videos and design motion for YouTube creators. Intros that set the tone, motion graphics that explain, and full edits for gaming and IRL channels.",
 seeWork:"See the work",st1:"social views on videos I worked on",st2:"followers contributed",st3:"YouTube creators worked with",watch:"Watch",
-crH:"Creators I've worked with",crP:"Gaming and IRL channels across French YouTube. Hover to pause, click to visit.",
+crH:"Creators I've worked with",crP:"Gaming and IRL channels across French YouTube and TikTok. Hover to slow it down, click a channel to visit.",
 wH:"Selected work",wP:"From a few seconds of intro to every animated graphic in a documentary.",
 sH:"How a project runs",sP:"You stay in the loop from the brief to the export. I send progress as I go, so nothing in the final cut is a surprise.",
 s1h:"Brief",s1p:"Your footage, references and deadline. I ask until I get the vibe.",s2h:"First cut",s2p:"A full draft in your channel's style, with live updates along the way.",
@@ -455,11 +483,11 @@ cH:"Got footage? Let's talk.",cP:"The quickest way to work with me is a DM on Di
 about:"About me",since:"Member since",dMsg:"Message on Discord",dCopy:"Copy username",copied:"Copied",
 foot:"Video editing and motion design.",
 online:"Online",idle:"Idle",dnd:"Do not disturb",offline:"Offline",spotify:"Listening to Spotify",by:"by",elapsed:"elapsed",
-v0:"Playing",v1:"Streaming",v2:"Listening to",v3:"Watching",v5:"Competing in",subs:"subscribers",ytc:"YouTube creator",views:"views",openYt:"Watch on YouTube",close:"Close",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Edit",role_intro:"Intro",role_motion:"Motion design",role_edit:"Editing",prog:"Program"},
+v0:"Playing",v1:"Streaming",v2:"Listening to",v3:"Watching",v5:"Competing in",subs:"subscribers",ytc:"YouTube creator",views:"views",openYt:"Watch on YouTube",close:"Close",followers:"followers",likes:"likes",onTk:"Open TikTok",onYt:"Open YouTube",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Edit",role_intro:"Intro",role_motion:"Motion design",role_edit:"Editing",prog:"Program"},
 fr:{nWork:"Projets",nCreators:"Créateurs",nReviews:"Avis",nFaq:"FAQ",cta:"Lancer un projet",role:"Monteur vidéo et motion designer",
 lede:"Je monte des vidéos et je fais du motion design pour les créateurs YouTube. Des intros qui donnent le ton, des animations qui expliquent, et des montages complets pour les chaînes gaming et IRL.",
 seeWork:"Voir les projets",st1:"vues sur les vidéos que j'ai travaillées",st2:"abonnés apportés",st3:"créateurs YouTube accompagnés",watch:"Regarder",
-crH:"Ils m'ont fait confiance",crP:"Des chaînes gaming et IRL du YouTube français. Survole pour mettre en pause, clique pour visiter.",
+crH:"Ils m'ont fait confiance",crP:"Des chaînes gaming et IRL du YouTube et TikTok français. Survole pour ralentir, clique sur une chaîne pour la voir.",
 wH:"Sélection de projets",wP:"De quelques secondes d'intro à toutes les animations d'un documentaire.",
 sH:"Comment se passe un projet",sP:"Tu restes dans la boucle du brief à l'export. Je t'envoie l'avancement au fur et à mesure, donc rien ne te surprend dans le montage final.",
 s1h:"Brief",s1p:"Tes rushs, tes références et ta deadline. Je pose des questions jusqu'à capter le style.",s2h:"Premier montage",s2p:"Une première version complète dans le style de ta chaîne, avec des updates en direct.",
@@ -470,12 +498,13 @@ cH:"Des rushs ? On en parle.",cP:"Le plus simple pour bosser avec moi, c'est un 
 about:"À propos de moi",since:"Membre depuis",dMsg:"Écrire sur Discord",dCopy:"Copier le pseudo",copied:"Copié",
 foot:"Montage vidéo et motion design.",
 online:"En ligne",idle:"Inactif",dnd:"Ne pas déranger",offline:"Hors ligne",spotify:"Écoute Spotify",by:"de",elapsed:"écoulées",
-v0:"Joue à",v1:"En stream",v2:"Écoute",v3:"Regarde",v5:"En compétition sur",subs:"abonnés",ytc:"Créateur YouTube",views:"vues",openYt:"Voir sur YouTube",close:"Fermer",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Montage",role_intro:"Intro",role_motion:"Motion design",role_edit:"Montage",prog:"Programme"}};
+v0:"Joue à",v1:"En stream",v2:"Écoute",v3:"Regarde",v5:"En compétition sur",subs:"abonnés",ytc:"Créateur YouTube",views:"vues",openYt:"Voir sur YouTube",close:"Fermer",followers:"abonnés",likes:"j'aime",onTk:"Voir TikTok",onYt:"Voir YouTube",tag_intro:"Intro",tag_motion:"Motion design",tag_edit:"Montage",role_intro:"Intro",role_motion:"Motion design",role_edit:"Montage",prog:"Programme"}};
 let lang="en";try{lang=localStorage.getItem("blueyy-lang")||(navigator.language||"").slice(0,2)}catch(e){}
 if(!T[lang])lang="en";
 const t=k=>T[lang][k]??T.en[k]??k;
 
 let LIVE={creators:[],videos:[]},ORDER=null;
+const ICON_YT=`<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>`,ICON_TK=`<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>`;
 const fmt=n=>{if(n==null||isNaN(n))return"";const u=n>=1e9?[1e9,"B"]:n>=1e6?[1e6,"M"]:n>=1e3?[1e3,"K"]:[1,""];const v=n/u[0];return(v>=100?Math.round(v):v>=10?Math.round(v*10)/10:Math.round(v*100)/100)+u[1]};
 const live=h=>LIVE.creators.find(c=>c.handle.toLowerCase()===h.toLowerCase());
 const TL=[["#8b94ef",[[11,16],[32,41.5],[74,17]]],["#ee86e8",[[6,12.5],[19,8.5],[32,23.5],[56,24.5],[81,12.5]]],["#d4fbf6",[[6,17],[24,4],[32,41.5],[74,15.5]]],["#2fbf83",[[1,27],[32,36],[69,28]]],["#2fbf83",[[5,10.5],[16,11],[32,9],[46,18],[69,18],[92,4.5]]],["#2fbf83",[[12,14],[32,3.5],[61,10]]]];
@@ -502,8 +531,8 @@ const shown={};
 function renderLists(){
  if(!ORDER||ORDER.length!==LIVE.creators.length){ORDER=LIVE.creators.map((_,i)=>i);for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}}
  const cr=ORDER.map(i=>LIVE.creators[i]).filter(Boolean);
- const card=(c,hide)=>`<a class="cc" href="https://www.youtube.com/@${esc(c.handle)}" target="_blank" rel="noopener"${hide?' tabindex="-1"':""}><div class="pic"><span class="ini">${esc(ini(c.name||c.handle))}</span>${c.pfp?`<img src="${esc(c.pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><b>${esc(c.name||c.handle)}</b><span class="subs">${c.subs?esc(fmt(c.subs))+" "+t("subs"):"@"+esc(c.handle)}</span></a>`;
- $("#marq").innerHTML=cr.length?`<div class="row">${cr.map(c=>card(c)).join("")}</div><div class="row" aria-hidden="true">${cr.map(c=>card(c,1)).join("")}</div>`:"";
+ const card=(c,hide,i)=>{const tk=c.tiktok&&c.tt;const href=tk?`https://www.tiktok.com/@${esc(c.tiktok)}`:`https://www.youtube.com/@${esc(c.handle)}`;const stat=tk?`${ICON_TK}${esc(fmt(c.tt.followers))} ${t("followers")}`:c.subs?`${ICON_YT}${esc(fmt(c.subs))} ${t("subs")}`:"@"+esc(c.handle);return`<a class="cc" href="${href}" target="_blank" rel="noopener"${tk?` data-cp="${i}"`:""}${hide?' tabindex="-1"':""}><div class="pic"><span class="ini">${esc(ini(c.name||c.handle))}</span>${c.pfp?`<img src="${esc(c.pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><b>${esc(c.name||c.handle)}</b><span class="subs">${stat}</span>${tk?`<small class="two">${ICON_TK}${ICON_YT}</small>`:""}</a>`};
+ $("#marq").innerHTML=cr.length?`<div class="row">${cr.map(c=>card(c,0,LIVE.creators.indexOf(c))).join("")}</div><div class="row" aria-hidden="true">${cr.map(c=>card(c,1,LIVE.creators.indexOf(c))).join("")}</div>`:"";
  if(cr.length){const b=$("#crCount");b.dataset.n=cr.length;if(!b.dataset.counting)b.textContent=cr.length}
  const size=i=>i<2||i>4?" big":"";
  $("#vg").innerHTML=LIVE.videos.map((v,i)=>`<a class="v${size(i)}" data-rv style="--d:${(i%3)*.06}s" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'">${v.tag!=="edit"?`<span class="tag">${t("tag_"+v.tag)}</span>`:""}</div><h3>${esc(v.title||"")}</h3><p>${v.views?`<span class="n">${esc(fmt(v.views))} ${t("views")}</span>. `:""}${esc(v.channel||"")}</p></a>`).join("");
@@ -511,7 +540,7 @@ function renderLists(){
  $("#faqList").innerHTML=F.map((f,i)=>{const[q,a]=f[lang]||f.en;return`<details${i?"":" open"}><summary>${esc(q)}</summary><div class="a"><p>${esc(a)}</p></div></details>`}).join("");
  bindFaq();renderReviews();observe($$("#vg [data-rv]"),true);mqMeasure()}
 function renderReviews(){
- $("#rvw").innerHTML=R.map((r,i)=>{const orig=!!shown[i]||lang==="fr";return`<figure class="q${r.full?" full":r.w?" w":""}" data-rv style="--d:${(i%3)*.06}s"><blockquote lang="${orig?"fr":"en"}">${esc(orig?r.fr:r.en)}</blockquote><figcaption class="by"><span class="av">${esc(ini(r.n))}${(live(r.h)||{}).pfp?`<img src="${esc(live(r.h).pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><a href="https://www.youtube.com/@${esc(r.h)}" target="_blank" rel="noopener">${esc((live(r.h)||{}).name||r.n)}</a><small>${(live(r.h)||{}).subs?esc(fmt(live(r.h).subs))+" "+t("subs"):t("ytc")}</small></div>${lang==="fr"?"":`<button class="tr" type="button" data-i="${i}">${shown[i]?t("trTrans"):t("trOrig")}</button>`}</figcaption></figure>`}).join("");
+ $("#rvw").innerHTML=R.map((r,i)=>{const orig=!!shown[i]||lang==="fr";return`<figure class="q${r.full?" full":r.w?" w":""}" data-rv style="--d:${(i%3)*.06}s"><blockquote lang="${orig?"fr":"en"}">${esc(orig?r.fr:r.en)}</blockquote><figcaption class="by"><span class="av">${esc(ini(r.n))}${(live(r.h)||{}).pfp?`<img src="${esc(live(r.h).pfp)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><a href="https://www.youtube.com/@${esc(r.h)}" target="_blank" rel="noopener">${esc((live(r.h)||{}).name||r.n)}</a><small>${(live(r.h)||{}).tt?esc(fmt(live(r.h).tt.followers))+" "+t("followers")+" TikTok":(live(r.h)||{}).subs?esc(fmt(live(r.h).subs))+" "+t("subs"):t("ytc")}</small></div>${lang==="fr"?"":`<button class="tr" type="button" data-i="${i}">${shown[i]?t("trTrans"):t("trOrig")}</button>`}</figcaption></figure>`}).join("");
  observe($$("#rvw [data-rv]"),true)}
 $("#rvw").addEventListener("click",e=>{const b=e.target.closest(".tr");if(!b)return;shown[b.dataset.i]=!shown[b.dataset.i];renderReviews()});
 
@@ -626,6 +655,21 @@ const vidClick=e=>{const a=e.target.closest('a[href*="youtu.be/"]');if(!a||e.ctr
 $("#vg").addEventListener("click",vidClick);$("#monLink").addEventListener("click",vidClick);
 $("#vmX").addEventListener("click",closeVideo);vm.addEventListener("click",e=>{if(e.target===vm||e.target.id==="vmBg")closeVideo()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo();if(e.key==="Tab"&&!vm.hidden){const fs=[$("#vmYt"),$("#vmX")];if(!fs.includes(document.activeElement)){e.preventDefault();fs[0].focus()}}});
+const cp=$("#cp");let cpBack=null;
+function openCreator(c){cpBack=document.activeElement;
+ $("#cpHead").innerHTML=`${c.pfp?`<img src="${esc(c.pfp)}" alt="" referrerpolicy="no-referrer">`:`<span class="ini">${esc(ini(c.name||c.handle))}</span>`}<div><b id="cpName">${esc(c.name||c.handle)}</b></div>`;
+ const rows=[];
+ if(c.tiktok)rows.push(`<a class="cp-row tk" href="https://www.tiktok.com/@${esc(c.tiktok)}" target="_blank" rel="noopener"><span class="pi">${ICON_TK}</span><div><strong>${c.tt?esc(fmt(c.tt.followers))+" "+t("followers"):"@"+esc(c.tiktok)}</strong><span>TikTok, @${esc(c.tiktok)}${c.tt&&c.tt.likes?", "+esc(fmt(c.tt.likes))+" "+t("likes"):""}</span></div><em>${t("onTk")}</em></a>`);
+ rows.push(`<a class="cp-row yt" href="https://www.youtube.com/@${esc(c.handle)}" target="_blank" rel="noopener"><span class="pi">${ICON_YT}</span><div><strong>${c.subs?esc(fmt(c.subs))+" "+t("subs"):"@"+esc(c.handle)}</strong><span>YouTube, @${esc(c.handle)}</span></div><em>${t("onYt")}</em></a>`);
+ $("#cpRows").innerHTML=rows.join("");cp.hidden=false;document.body.classList.add("lock");
+ if(!reduce&&cp.animate){$("#cpBg").animate([{opacity:0},{opacity:1}],{duration:260,easing:"ease-out"});$("#cpBox").animate([{opacity:0,transform:"translateY(14px) scale(.97)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"})}
+ $("#cpX").focus({preventScroll:true})}
+function closeCreator(){if(cp.hidden)return;const done=()=>{cp.hidden=true;document.body.classList.remove("lock");if(cpBack)cpBack.focus({preventScroll:true})};
+ if(reduce||!cp.animate)return done();
+ $("#cpBg").animate([{opacity:1},{opacity:0}],{duration:200,fill:"forwards"});$("#cpBox").animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(10px) scale(.98)"}],{duration:200,fill:"forwards"}).finished.then(()=>{done();[$("#cpBg"),$("#cpBox")].forEach(el=>el.getAnimations().forEach(a=>a.cancel()))})}
+$("#marq").addEventListener("click",e=>{const a=e.target.closest("[data-cp]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;const c=LIVE.creators[+a.dataset.cp];if(!c)return;e.preventDefault();openCreator(c)});
+$("#cpX").addEventListener("click",closeCreator);$("#cpBg").addEventListener("click",closeCreator);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeCreator()});
 $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const sp=b.querySelector("span")||b,o=sp.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);sp.textContent=t("copied")}catch(e){sp.textContent=b.dataset.copy}setTimeout(()=>sp.textContent=o,1600)}));
 $("#yr").textContent=new Date().getFullYear();
 }

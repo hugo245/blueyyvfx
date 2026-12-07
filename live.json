@@ -23,7 +23,12 @@
    "role": "edit",
    "name": "Secret Lokii",
    "pfp": "https://yt3.ggpht.com/DZy58vFq955tRX2n2pm8PmugxEcZtiY02PKqsRmutCgdDpJ_CFfkRHAH_rMS5_B9sFG0XRibQQ=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 570000
+   "subs": 570000,
+   "tiktok": "secretlokii",
+   "tt": {
+    "followers": 1100000,
+    "likes": 4600000
+   }
   },
   {
    "handle": "Flamby",
@@ -39,7 +44,12 @@
    "role": "edit",
    "name": "4Iroh",
    "pfp": "https://yt3.ggpht.com/aKBuuR3MvSMIl11R_r9BhZd1srKRcgESyRLpBa2Wri2wzh009vkklIGTTXRLWCgwAa3UuVuOjn4=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 512000
+   "subs": 512000,
+   "tiktok": "4iroh",
+   "tt": {
+    "followers": 517100,
+    "likes": 24600000
+   }
   },
   {
    "handle": "CITlevrai",
@@ -87,7 +97,12 @@
    "role": "edit",
    "name": "AKSianka",
    "pfp": "https://yt3.ggpht.com/jePJML0-KPU2ETG_K-Ay1qOprqYu6VDvQ2JrIyrDLAiusCfpRaNQ8gp4CjwbTSHM4d1pI_R7OdI=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 148000
+   "subs": 148000,
+   "tiktok": "aksianka",
+   "tt": {
+    "followers": 1100000,
+    "likes": 48600000
+   }
   },
   {
    "handle": "SlydiZz",
@@ -111,7 +126,12 @@
    "role": "edit",
    "name": "COSTACHEU",
    "pfp": "https://yt3.ggpht.com/3oNZBV4PlEwlSpgv43Om4QHcsYCLnHtpjkT4vcmNkGMe5P8zCnohJYSp5ukEiftXpStrVxEKCA=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 22000
+   "subs": 22000,
+   "tiktok": "costacheu",
+   "tt": {
+    "followers": 123000,
+    "likes": 17800000
+   }
   }
  ],
  "videos": [
