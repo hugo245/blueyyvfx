@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:40:44Z",
+ "updated": "2026-12-07T20:07:56Z",
  "creators": [
   {
    "handle": "Chocohoff",
@@ -21,10 +21,10 @@
    "handle": "secret_lokii",
    "id": "UCXo3i3d6G2JfDYDGuFgob0w",
    "role": "edit",
+   "tiktok": "secretlokii",
    "name": "Secret Lokii",
    "pfp": "https://yt3.ggpht.com/DZy58vFq955tRX2n2pm8PmugxEcZtiY02PKqsRmutCgdDpJ_CFfkRHAH_rMS5_B9sFG0XRibQQ=s200-c-k-c0x00ffffff-no-rj",
    "subs": 570000,
-   "tiktok": "secretlokii",
    "tt": {
     "followers": 1100000,
     "likes": 4600000
@@ -42,13 +42,13 @@
    "handle": "4Iroh",
    "id": "UCEYm--0SIxDh4d9RD1f_l2A",
    "role": "edit",
+   "tiktok": "4iroh",
    "name": "4Iroh",
    "pfp": "https://yt3.ggpht.com/aKBuuR3MvSMIl11R_r9BhZd1srKRcgESyRLpBa2Wri2wzh009vkklIGTTXRLWCgwAa3UuVuOjn4=s200-c-k-c0x00ffffff-no-rj",
    "subs": 512000,
-   "tiktok": "4iroh",
    "tt": {
-    "followers": 517100,
-    "likes": 24600000
+    "followers": 517000,
+    "likes": 24500000
    }
   },
   {
@@ -95,10 +95,10 @@
    "handle": "AKSianka",
    "id": "UCmt8jhSY1oETXMnOvcwB1PA",
    "role": "edit",
+   "tiktok": "aksianka",
    "name": "AKSianka",
    "pfp": "https://yt3.ggpht.com/jePJML0-KPU2ETG_K-Ay1qOprqYu6VDvQ2JrIyrDLAiusCfpRaNQ8gp4CjwbTSHM4d1pI_R7OdI=s200-c-k-c0x00ffffff-no-rj",
    "subs": 148000,
-   "tiktok": "aksianka",
    "tt": {
     "followers": 1100000,
     "likes": 48600000
@@ -118,16 +118,16 @@
    "role": "edit",
    "name": "SK",
    "pfp": "https://yt3.ggpht.com/5LCEyL-8MCF_z-DTSdU0MHdro5FVWoKmRwgMMcoQoHqlH_kq3913r37wYwXR35OctL9VbaL4=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 94000
+   "subs": 94100
   },
   {
    "handle": "COSTACHEU",
    "id": "UCpa4MEA24aD3NJVjNd7G13A",
    "role": "edit",
+   "tiktok": "costacheu",
    "name": "COSTACHEU",
    "pfp": "https://yt3.ggpht.com/3oNZBV4PlEwlSpgv43Om4QHcsYCLnHtpjkT4vcmNkGMe5P8zCnohJYSp5ukEiftXpStrVxEKCA=s200-c-k-c0x00ffffff-no-rj",
    "subs": 22000,
-   "tiktok": "costacheu",
    "tt": {
     "followers": 123000,
     "likes": 17800000
@@ -141,7 +141,7 @@
    "title": "Océane Me RELOOKE Pour 1000€ !",
    "channel": "CHOCOH",
    "channelUrl": "https://www.youtube.com/@Chocohoff",
-   "views": 1150696
+   "views": 1150778
   },
   {
    "id": "A-RU8qOAtRk",
@@ -149,7 +149,7 @@
    "title": "8 jours pour Créer une Boîte avec le fondateur de Meetic (ft. Marc Simoncini)",
    "channel": "Aywen",
    "channelUrl": "https://www.youtube.com/@Aywen",
-   "views": 550375
+   "views": 550808
   },
   {
    "id": "FZc1qLZB3U4",
@@ -157,7 +157,7 @@
    "title": "Trouvez L'ERREUR version League of Legends ! #3 (Ft. Adam, Wakz & Hiro)",
    "channel": "TraYtoN",
    "channelUrl": "https://www.youtube.com/@traytonlol",
-   "views": 48389
+   "views": 48397
   },
   {
    "id": "XAb-6k0ylRo",
@@ -165,7 +165,7 @@
    "title": "Comment j'ai hit RADIANT pour la 4ème fois.",
    "channel": "COSTACHEU",
    "channelUrl": "https://www.youtube.com/@COSTACHEU",
-   "views": 45984
+   "views": 45990
   },
   {
    "id": "CwGNjtjTaL0",
@@ -173,7 +173,7 @@
    "title": "J'ai AMÉLIORÉ le Nouveau CRÉATION jusqu'à MAX ! (Blox Fruits)",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 537069
+   "views": 537111
   },
   {
    "id": "4B3Arae5iOM",
@@ -181,7 +181,7 @@
    "title": "Le Fruit le Plus LENT vers le Plus RAPIDE sur Blox Fruits ! UPDATE 26",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 354773
+   "views": 354777
   },
   {
    "id": "uZASQwDpt5Y",
@@ -189,7 +189,7 @@
    "title": "OVERWATCH mais les CONVOIS (et POINTS) sont 1000% plus RAPIDES",
    "channel": "Peurle",
    "channelUrl": "https://www.youtube.com/@Peurle",
-   "views": 100370
+   "views": 100378
   }
  ]
 }
