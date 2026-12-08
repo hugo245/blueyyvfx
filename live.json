@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:09:00Z",
+ "updated": "2026-12-08T18:46:34Z",
  "creators": [
   {
    "handle": "Chocohoff",
@@ -118,7 +118,7 @@
    "role": "edit",
    "name": "SK",
    "pfp": "https://yt3.ggpht.com/5LCEyL-8MCF_z-DTSdU0MHdro5FVWoKmRwgMMcoQoHqlH_kq3913r37wYwXR35OctL9VbaL4=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 94100
+   "subs": 94200
   },
   {
    "handle": "COSTACHEU",
@@ -129,7 +129,7 @@
    "pfp": "https://yt3.ggpht.com/3oNZBV4PlEwlSpgv43Om4QHcsYCLnHtpjkT4vcmNkGMe5P8zCnohJYSp5ukEiftXpStrVxEKCA=s200-c-k-c0x00ffffff-no-rj",
    "subs": 22000,
    "tt": {
-    "followers": 123000,
+    "followers": 123100,
     "likes": 17800000
    }
   },
@@ -139,7 +139,7 @@
    "role": "edit",
    "name": "RapidsCrew",
    "pfp": "https://yt3.ggpht.com/7E0qYe5NtN7UPWFm6Qmvus6BqSqgrHuouESw2gAxqEyv2xz-ioMNHeLk0J-mxFdKanoG_5ngmg=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 452000
+   "subs": 453000
   }
  ],
  "videos": [
@@ -149,7 +149,7 @@
    "title": "Océane Me RELOOKE Pour 1000€ !",
    "channel": "CHOCOH",
    "channelUrl": "https://www.youtube.com/@Chocohoff",
-   "views": 1150908
+   "views": 1150928
   },
   {
    "id": "A-RU8qOAtRk",
@@ -157,7 +157,7 @@
    "title": "8 jours pour Créer une Boîte avec le fondateur de Meetic (ft. Marc Simoncini)",
    "channel": "Aywen",
    "channelUrl": "https://www.youtube.com/@Aywen",
-   "views": 551614
+   "views": 551845
   },
   {
    "id": "FZc1qLZB3U4",
@@ -165,7 +165,7 @@
    "title": "Trouvez L'ERREUR version League of Legends ! #3 (Ft. Adam, Wakz & Hiro)",
    "channel": "TraYtoN",
    "channelUrl": "https://www.youtube.com/@traytonlol",
-   "views": 48404
+   "views": 48406
   },
   {
    "id": "XAb-6k0ylRo",
@@ -173,7 +173,7 @@
    "title": "Comment j'ai hit RADIANT pour la 4ème fois.",
    "channel": "COSTACHEU",
    "channelUrl": "https://www.youtube.com/@COSTACHEU",
-   "views": 45998
+   "views": 46002
   },
   {
    "id": "CwGNjtjTaL0",
@@ -181,7 +181,7 @@
    "title": "J'ai AMÉLIORÉ le Nouveau CRÉATION jusqu'à MAX ! (Blox Fruits)",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 537155
+   "views": 537188
   },
   {
    "id": "4B3Arae5iOM",
@@ -189,7 +189,7 @@
    "title": "Le Fruit le Plus LENT vers le Plus RAPIDE sur Blox Fruits ! UPDATE 26",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 354805
+   "views": 354824
   },
   {
    "id": "uZASQwDpt5Y",
@@ -197,7 +197,7 @@
    "title": "OVERWATCH mais les CONVOIS (et POINTS) sont 1000% plus RAPIDES",
    "channel": "Peurle",
    "channelUrl": "https://www.youtube.com/@Peurle",
-   "views": 100388
+   "views": 100398
   }
  ]
 }
