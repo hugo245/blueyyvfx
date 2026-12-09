@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:56ch}
 .pp{position:relative;display:grid;gap:var(--g,5px);padding:10px 0 4px}
 .pp-row{position:relative;height:var(--h,14px)}
-.pp-c{position:absolute;top:0;bottom:0;border-radius:calc(var(--h,14px)*.3);background:var(--c);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px);box-shadow:0 0 calc(var(--h,14px)*.9) color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+.pp-c{position:absolute;top:0;bottom:0;border-radius:calc(var(--h,14px)*.3);background:var(--c)}
 .pp-ph{position:absolute;top:0;bottom:-4px;width:2px;margin-left:-1px;background:#3aa0ff;box-shadow:0 0 12px #3aa0ff;left:var(--x,30%);z-index:2}
 .pp-ph::before{content:"";position:absolute;top:-10px;left:-6px;width:14px;height:13px;background:#3aa0ff;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(48px,7vw,96px);overflow:hidden;pointer-events:none;z-index:1}
@@ -60,27 +60,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none}}
 </style>
+<link rel="preload" as="image" href="assets/logo.png">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <style>
 #intro{position:fixed;inset:0;z-index:100;background:#06081a;display:grid;place-items:center;overflow:hidden;cursor:pointer}
-#intro .pp{width:min(900px,86vw);--h:clamp(14px,2.9vw,32px);--g:clamp(6px,1.1vw,12px)}
-#intro .pp-c{transform:scaleX(0);transform-origin:left;animation:clipIn .55s var(--ease) forwards;animation-delay:calc(var(--i)*28ms)}
-#intro .pp-ph{left:0;animation:scrub 1.25s .2s cubic-bezier(.45,0,.2,1) forwards}
+#intro .im{width:clamp(110px,17vw,190px);height:clamp(110px,17vw,190px);color:#fff;opacity:0;transform:scale(.55);animation:pop .7s .15s cubic-bezier(.34,1.56,.64,1) forwards}
 #intro .rise{position:absolute;left:0;right:0;bottom:0;height:130%;transform:translateY(100%);animation:rise .75s 1.3s cubic-bezier(.7,0,.25,1) forwards}
 #intro .rise svg{display:block;width:200%;height:90px;animation:flow 1.6s linear infinite}
 #intro .rise div{background:var(--key);height:calc(100% - 89px)}
 #intro.out{animation:fadeout .35s ease forwards}
-@keyframes clipIn{to{transform:none}}
-@keyframes scrub{to{left:100%}}
+@keyframes pop{to{opacity:1;transform:none}}
 @keyframes rise{to{transform:translateY(-10%)}}
 @keyframes fadeout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="intro" aria-hidden="true">
-  <div class="pp" id="introTl"></div>
+  <i class="mark im"></i>
   <div class="rise"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#1846e8" d="M0 45C240 90 480 0 720 45S1200 0 1440 45 1920 0 2160 45 2640 0 2880 45V90H0Z"/></svg><div></div></div>
 </div>
 
@@ -509,7 +507,7 @@ const fmt=n=>{if(n==null||isNaN(n))return"";const u=n>=1e9?[1e9,"B"]:n>=1e6?[1e6
 const live=h=>LIVE.creators.find(c=>c.handle.toLowerCase()===h.toLowerCase());
 const TL=[["#8b94ef",[[11,16],[32,41.5],[74,17]]],["#ee86e8",[[6,12.5],[19,8.5],[32,23.5],[56,24.5],[81,12.5]]],["#d4fbf6",[[6,17],[24,4],[32,41.5],[74,15.5]]],["#2fbf83",[[1,27],[32,36],[69,28]]],["#2fbf83",[[5,10.5],[16,11],[32,9],[46,18],[69,18],[92,4.5]]],["#2fbf83",[[12,14],[32,3.5],[61,10]]]];
 const tlHTML=(id)=>{let k=0;return TL.map(([c,cl])=>`<div class="pp-row">${cl.map(([l,w])=>`<i class="pp-c" style="--c:${c};--i:${k++};left:${l}%;width:${w}%"></i>`).join("")}</div>`).join("")+`<span class="pp-ph"${id?` id="${id}"`:""}></span>`};
-$("#introTl").innerHTML=tlHTML();$("#heroTl").innerHTML=tlHTML("phd");
+$("#heroTl").innerHTML=tlHTML("phd");
 const F=[
  {en:["How much does a project cost?","It depends on the video. Send me a DM on Discord with what you have in mind and we'll agree on a price together."],fr:["Combien coûte un projet ?","Ça dépend de la vidéo. Envoie-moi un DM sur Discord avec ton idée et on fixe le prix ensemble."]},
  {en:["What can you make for my channel?","Intros, motion design and full edits, for gaming and IRL YouTube channels."],fr:["Tu peux faire quoi pour ma chaîne ?","Des intros, du motion design et des montages complets, pour les chaînes YouTube gaming et IRL."]},
