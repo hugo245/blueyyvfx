@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blueyy VFX</title>
 <meta name="description" content="Blueyy, video editor and motion designer for YouTube creators. Intros, motion design and full edits for gaming and IRL channels.">
-<meta name="theme-color" content="#1846e8">
+<meta name="theme-color" content="#0a49e2">
 <link rel="canonical" href="https://hugo245.github.io/blueyyvfx/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Blueyy VFX">
@@ -16,15 +16,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="icon" href="assets/favicon.png">
+<meta name="twitter:image" content="https://hugo245.github.io/blueyyvfx/assets/og.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061033);--ink:light-dark(#0a1640,#e9efff);--soft:light-dark(#4a5683,#a9b6e6);--line:light-dark(#d5dcf2,#1d2d6b);--card:light-dark(#ffffff,#0b1a4d);--key:#1846e8;--key2:#0f33bf;--deep:#0a2aa8;--sun:#ffd23f;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f0f);--ink:light-dark(#0a0f0f,#eef3ff);--soft:light-dark(#4b5568,#a3adbd);--line:light-dark(#d6deef,#1e2a35);--card:light-dark(#ffffff,#121a1f);--key:#0a49e2;--key2:#083bb8;--deep:#06309a;--sky:#2398ff;--sun:#ffd23f;--ease:cubic-bezier(.22,1,.36,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -35,7 +37,8 @@ a{color:inherit}img{max-width:100%;display:block}
 .band{position:relative;padding-block:clamp(56px,7vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
 .key{background:var(--key);color:#fff}
-.mark{display:inline-block;background:currentColor;-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+.mark{display:inline-block;background:url(assets/brand/mark-color-tight.svg) center/contain no-repeat}
+.mark.dk{background-image:url(assets/brand/mark-dark-tight.svg)}
 .ph{object-fit:fill;background:#fff}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
@@ -48,8 +51,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pp{position:relative;display:grid;gap:var(--g,5px);padding:10px 0 4px}
 .pp-row{position:relative;height:var(--h,14px)}
 .pp-c{position:absolute;top:0;bottom:0;border-radius:calc(var(--h,14px)*.3);background:var(--c)}
-.pp-ph{position:absolute;top:0;bottom:-4px;width:2px;margin-left:-1px;background:#3aa0ff;box-shadow:0 0 12px #3aa0ff;left:var(--x,30%);z-index:2}
-.pp-ph::before{content:"";position:absolute;top:-10px;left:-6px;width:14px;height:13px;background:#3aa0ff;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
+.pp-ph{position:absolute;top:0;bottom:-4px;width:2px;margin-left:-1px;background:#2398ff;box-shadow:0 0 12px #2398ff;left:var(--x,30%);z-index:2}
+.pp-ph::before{content:"";position:absolute;top:-10px;left:-6px;width:14px;height:13px;background:#2398ff;clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:clamp(48px,7vw,96px);overflow:hidden;pointer-events:none;z-index:1}
 .wave.top{top:-1px;bottom:auto;transform:scaleY(-1)}
 .wave svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:flow var(--s,14s) linear infinite}
@@ -60,13 +63,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-rv]{opacity:1;transform:none}}
 </style>
-<link rel="preload" as="image" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/brand/mark-dark-tight.svg">
+<link rel="preload" as="image" href="assets/brand/logo-color-tight.svg">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <style>
-#intro{position:fixed;inset:0;z-index:100;background:#06081a;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:100;background:#0a0f0f;display:grid;place-items:center;overflow:hidden;cursor:pointer}
 #intro .im{width:clamp(110px,17vw,190px);height:clamp(110px,17vw,190px);color:#fff;opacity:0;transform:scale(.55);animation:pop .7s .15s cubic-bezier(.34,1.56,.64,1) forwards}
 #intro .rise{position:absolute;left:0;right:0;bottom:0;height:130%;transform:translateY(100%);animation:rise .75s 1.3s cubic-bezier(.7,0,.25,1) forwards}
 #intro .rise svg{display:block;width:200%;height:90px;animation:flow 1.6s linear infinite}
@@ -78,16 +82,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="intro" aria-hidden="true">
-  <i class="mark im"></i>
-  <div class="rise"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#1846e8" d="M0 45C240 90 480 0 720 45S1200 0 1440 45 1920 0 2160 45 2640 0 2880 45V90H0Z"/></svg><div></div></div>
+  <i class="mark dk im"></i>
+  <div class="rise"><svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path fill="#0a49e2" d="M0 45C240 90 480 0 720 45S1200 0 1440 45 1920 0 2160 45 2640 0 2880 45V90H0Z"/></svg><div></div></div>
 </div>
 
 <style>
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s}
 .nav.solid{background:var(--key);box-shadow:0 1px 0 rgba(255,255,255,.15)}
 .nav .wrap{display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px "Dela Gothic One",sans-serif}
-.logo .mark{width:40px;height:40px}
+.logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.logo img{height:34px;width:auto;display:block}
 .links{display:flex;gap:26px;margin-left:auto;font-weight:600}
 .links a{text-decoration:none;opacity:.88;transition:opacity .2s}
 .links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--sun)}
@@ -101,7 +105,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 </style>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Blueyy"><span class="mark"></span>blueyy</a>
+    <a class="logo" href="#top"><img src="assets/brand/logo-color-tight.svg" alt="Blueyy" width="152" height="34"></a>
     <nav class="links" aria-label="Sections"><a href="#work" data-t="nWork">Work</a><a href="#creators" data-t="nCreators">Creators</a><a href="#reviews" data-t="nReviews">Reviews</a><a href="#faq" data-t="nFaq">FAQ</a></nav>
     <a class="btn b-sun" href="#contact" data-t="cta">Start a project</a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
@@ -223,7 +227,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .v h3{font-size:20px}
 .v.big h3{font-size:clamp(24px,2.4vw,30px)}
 .v p{margin:0;color:var(--soft);font-size:16px}
-.v .n{font-weight:700;color:light-dark(#1846e8,#8fa8ff)}
+.v .n{font-weight:700;color:light-dark(#0a49e2,#6fb6ff)}
 .v p a{text-decoration:none}
 .th>img{object-fit:cover}
 @media(max-width:900px){.v,.v.big{grid-column:span 6}.v:last-child:nth-child(odd){grid-column:1/-1}}
@@ -270,7 +274,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .q.full blockquote{font:clamp(22px,2.6vw,32px)/1.25 "Dela Gothic One",sans-serif;flex:1 1 420px}
 .q blockquote{margin:0;font-size:18px;line-height:1.5;flex:1}
 .q.w blockquote{font-size:clamp(19px,1.9vw,23px)}
-.q blockquote::before{content:"";display:block;width:34px;height:26px;margin-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z' fill='%231846e8'/%3E%3C/svg%3E") no-repeat}
+.q blockquote::before{content:"";display:block;width:34px;height:26px;margin-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-4 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-4 1-7 4-7 9h6v13z' fill='%230a49e2'/%3E%3C/svg%3E") no-repeat}
 .by{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .av{position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--key);color:#fff;display:grid;place-items:center;font:16px "Dela Gothic One",sans-serif}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -297,7 +301,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 details{border-bottom:2px solid var(--line)}
 details:first-child{border-top:2px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:19px;min-height:44px}
-summary:hover{color:light-dark(#1846e8,#8fa8ff)}
+summary:hover{color:light-dark(#0a49e2,#6fb6ff)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");transition:transform .3s var(--ease)}
 details[open] summary::after{transform:rotate(45deg)}
@@ -331,12 +335,13 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 .contact h2{font-size:clamp(40px,6vw,72px)}
 .contact .lede{margin:18px 0 30px}
 .dp{--r:20px;position:relative;border-radius:var(--r);overflow:hidden;color:#0b1638;background:linear-gradient(180deg,#ffffff 0%,#eef3ff 45%,#c3d2f3 100%);box-shadow:0 24px 50px -24px rgba(3,12,60,.55)}
-.dp-ban{position:relative;aspect-ratio:600/212;background:#1f315d}
+.dp-ban{position:relative;aspect-ratio:600/212;background:#0a49e2 url(assets/brand/banner.jpg) center/cover}
 .dp-ban>img{width:100%;height:100%;object-fit:cover}
 .dp-av{position:absolute;left:4.7%;top:57%;width:26%;border-radius:50%;background:#fff}
 .dp-av::before{content:"";display:block;padding-top:100%}
 .dp-av .in{position:absolute;inset:12%;border-radius:50%;background:var(--key);display:grid;place-items:center;overflow:hidden}
-.dp-av .in .mark{width:62%;height:62%;color:#fff}
+.dp-av .in{background:#0a0f0f}
+.dp-av .in .mark{width:66%;height:66%}
 .dp-av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .dp-dot{position:absolute;right:2%;bottom:2%;width:26%;height:26%;border-radius:50%;background:#80848e;border:5px solid #fff;display:none}
 .dp[data-st] .dp-dot{display:block}
@@ -364,7 +369,7 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
 .dp-act .t b{display:block;color:#0b1638;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dp-act .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:4px;border-radius:4px;background:#cfd8ee;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:#1846e8;width:0}
+.bar i{display:block;height:100%;background:#0a49e2;width:0}
 .times{display:flex;justify-content:space-between;font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
 .dp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .dp-btns .btn{min-height:46px;font-size:15px;flex:1 1 auto}
@@ -384,12 +389,12 @@ details p{margin:0 0 22px;color:var(--soft);max-width:62ch}
       <p data-rv style="--d:.12s;font-weight:700;margin:0 0 12px" data-t="cAskH">What to send me</p>
       <ul class="ask" data-rv style="--d:.14s"><li data-t="cAsk1">Your channel link</li><li data-t="cAsk2">The video or idea you want edited</li><li data-t="cAsk3">Your deadline</li><li data-t="cAsk4">A few videos whose style you like</li></ul>
       <a class="btn b-sun" data-rv style="--d:.16s" href="https://discord.com/users/504956225268613120" target="_blank" rel="noopener"><span data-t="dMsg">Message on Discord</span></a>
-      <div class="mail" data-rv style="--d:.18s"><span class="ico"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3" fill="none" stroke="#1846e8" stroke-width="2"/><path d="M2 3l10 7 10-7" fill="none" stroke="#1846e8" stroke-width="2"/></svg></span><div><small data-t="orMail">Prefer email?</small><a href="mailto:contact@blueyyvfx.com">contact@blueyyvfx.com</a></div><button type="button" data-copy="contact@blueyyvfx.com" data-t="copy">Copy</button></div>
+      <div class="mail" data-rv style="--d:.18s"><span class="ico"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3" fill="none" stroke="#0a49e2" stroke-width="2"/><path d="M2 3l10 7 10-7" fill="none" stroke="#0a49e2" stroke-width="2"/></svg></span><div><small data-t="orMail">Prefer email?</small><a href="mailto:contact@blueyyvfx.com">contact@blueyyvfx.com</a></div><button type="button" data-copy="contact@blueyyvfx.com" data-t="copy">Copy</button></div>
     </div>
     <div>
       <article class="dp" id="dp" data-rv style="--d:.14s" aria-label="Discord profile">
         <div class="dp-ban"><img id="dpBan" alt="" hidden>
-          <div class="dp-av"><div class="in"><span class="mark"></span><img id="dpAv" alt="" hidden></div><i class="dp-dot"></i></div>
+          <div class="dp-av"><div class="in"><span class="mark dk"></span><img id="dpAv" alt="" hidden></div><i class="dp-dot"></i></div>
         </div>
         <div class="dp-body">
           <h3 class="dp-name" id="dpName">Blueyy</h3>
@@ -432,7 +437,7 @@ footer{padding:28px max(5vw,16px);background:var(--key);color:#fff;border-top:1p
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer nav a{text-decoration:none;opacity:.88}footer nav a:hover{opacity:1;text-decoration:underline}
-footer .logo .mark{width:34px;height:34px}
+footer .logo img{height:28px}
 </style>
 <div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Video">
   <div class="vm-bg" id="vmBg"></div>
@@ -453,7 +458,7 @@ footer .logo .mark{width:34px;height:34px}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Blueyy"><span class="mark"></span>blueyy</a>
+    <a class="logo" href="#top"><img src="assets/brand/logo-color-tight.svg" alt="Blueyy" width="125" height="28" loading="lazy"></a>
     <nav aria-label="Footer"><a href="#work" data-t="nWork">Work</a><a href="#reviews" data-t="nReviews">Reviews</a><a href="#contact">Contact</a></nav>
     <span>© <span id="yr">2026</span> Blueyy. <span data-t="foot">Video editing and motion design.</span></span>
   </div>
