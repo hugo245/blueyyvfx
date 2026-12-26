@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:26:34Z",
+ "updated": "2026-12-26T22:02:47Z",
  "creators": [
   {
    "handle": "Chocohoff",
@@ -14,7 +14,7 @@
    "id": "UCtEdzIcoxjFfpexBhNfMiwA",
    "role": "edit",
    "name": "toinelag",
-   "pfp": "https://yt3.ggpht.com/tGuCcCLyRqOXOZXlO7N5XxlCLvYbvUwgjWBv5a0RfMPzCuSoM5pkOqHofcGV_UnySwC_Wbss9A=s200-c-k-c0x00ffffff-no-rj",
+   "pfp": "https://yt3.ggpht.com/tGuCcCLyRqOXOZXlO7N5XxlCLvYbvUwgjWBv5a0RfMPzCuSoM5pkOqHofcGV_UnySwC_Wbss9A=s800-c-k-c0x00ffffff-no-rj",
    "subs": 2030000
   },
   {
@@ -23,8 +23,8 @@
    "role": "edit",
    "tiktok": "secretlokii",
    "name": "Secret Lokii",
-   "pfp": "https://yt3.ggpht.com/DZy58vFq955tRX2n2pm8PmugxEcZtiY02PKqsRmutCgdDpJ_CFfkRHAH_rMS5_B9sFG0XRibQQ=s200-c-k-c0x00ffffff-no-rj",
-   "subs": 571000,
+   "pfp": "https://yt3.ggpht.com/DZy58vFq955tRX2n2pm8PmugxEcZtiY02PKqsRmutCgdDpJ_CFfkRHAH_rMS5_B9sFG0XRibQQ=s800-c-k-c0x00ffffff-no-rj",
+   "subs": 572000,
    "tt": {
     "followers": 1100000,
     "likes": 4600000
@@ -64,7 +64,7 @@
    "id": "UC7OOFBB8Q5pjlJ0OFZZNx7w",
    "role": "edit",
    "name": "BeOnePourcent",
-   "pfp": "https://yt3.ggpht.com/lL9BIx4vYgL3RgyXN4BJ9Y-R7Yh3lznU9sb33LFYxMDNxcF65exRUgsMXAkIfSQ-ZPhsH_b1sw=s200-c-k-c0x00ffffff-no-rj",
+   "pfp": "https://yt3.ggpht.com/lL9BIx4vYgL3RgyXN4BJ9Y-R7Yh3lznU9sb33LFYxMDNxcF65exRUgsMXAkIfSQ-ZPhsH_b1sw=s800-c-k-c0x00ffffff-no-rj",
    "subs": 758000
   },
   {
@@ -126,7 +126,7 @@
    "role": "edit",
    "tiktok": "costacheu",
    "name": "COSTACHEU",
-   "pfp": "https://yt3.ggpht.com/3oNZBV4PlEwlSpgv43Om4QHcsYCLnHtpjkT4vcmNkGMe5P8zCnohJYSp5ukEiftXpStrVxEKCA=s200-c-k-c0x00ffffff-no-rj",
+   "pfp": "https://yt3.ggpht.com/3oNZBV4PlEwlSpgv43Om4QHcsYCLnHtpjkT4vcmNkGMe5P8zCnohJYSp5ukEiftXpStrVxEKCA=s800-c-k-c0x00ffffff-no-rj",
    "subs": 22400,
    "tt": {
     "followers": 124400,
@@ -157,7 +157,7 @@
    "title": "Océane Me RELOOKE Pour 1000€ !",
    "channel": "CHOCOH",
    "channelUrl": "https://www.youtube.com/@Chocohoff",
-   "views": 1155558
+   "views": 1155683
   },
   {
    "id": "A-RU8qOAtRk",
@@ -165,7 +165,7 @@
    "title": "8 jours pour Créer une Boîte avec le fondateur de Meetic (ft. Marc Simoncini)",
    "channel": "Aywen",
    "channelUrl": "https://www.youtube.com/@Aywen",
-   "views": 563541
+   "views": 563651
   },
   {
    "id": "FZc1qLZB3U4",
@@ -181,7 +181,7 @@
    "title": "Comment j'ai hit RADIANT pour la 4ème fois.",
    "channel": "COSTACHEU",
    "channelUrl": "https://www.youtube.com/@COSTACHEU",
-   "views": 46587
+   "views": 46597
   },
   {
    "id": "CwGNjtjTaL0",
@@ -189,7 +189,7 @@
    "title": "J'ai AMÉLIORÉ le Nouveau CRÉATION jusqu'à MAX ! (Blox Fruits)",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 539798
+   "views": 539860
   },
   {
    "id": "4B3Arae5iOM",
@@ -197,7 +197,7 @@
    "title": "Le Fruit le Plus LENT vers le Plus RAPIDE sur Blox Fruits ! UPDATE 26",
    "channel": "BeOnePourcent",
    "channelUrl": "https://www.youtube.com/@BeOnePourcent",
-   "views": 355420
+   "views": 355432
   },
   {
    "id": "uZASQwDpt5Y",
@@ -205,7 +205,7 @@
    "title": "OVERWATCH mais les CONVOIS (et POINTS) sont 1000% plus RAPIDES",
    "channel": "Peurle",
    "channelUrl": "https://www.youtube.com/@Peurle",
-   "views": 101154
+   "views": 101191
   }
  ]
 }
